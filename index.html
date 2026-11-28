@@ -4,10 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f7f3eb">
+
 <title>Andreza & Fernando | Nosso Casamento</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 html {
   scroll-behavior: smooth;
@@ -15,9 +18,11 @@ html {
 
 body {
   margin: 0;
+  padding: 0;
   font-family: Georgia, "Times New Roman", serif;
   background: #f7f3eb;
   color: #526b7d;
+  overflow: hidden;
 }
 
 /* ENVELOPE */
@@ -45,21 +50,30 @@ body {
   cursor: pointer;
 }
 
-/* SITE */
-#conteudo {
+/* ABERTURA: SEQUÊNCIA DE TELAS */
+#abertura {
   display: none;
+  position: fixed;
+  inset: 0;
   width: 100%;
+  height: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: #f7f3eb;
+  z-index: 50;
 }
 
-/* GALERIA HORIZONTAL */
 .galeria {
   display: flex;
   width: 100%;
+  height: 100%;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: none;
   scrollbar-width: none;
 }
 
@@ -68,35 +82,35 @@ body {
 }
 
 .foto-slide {
+  position: relative;
   flex: 0 0 100%;
   width: 100%;
-  height: 100vh;
-  height: 100svh;
-  min-height: 500px;
-  scroll-snap-align: start;
-  position: relative;
+  height: 100%;
+  min-height: 100%;
   overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
   background: #e9e4da;
 }
 
 .foto-slide > img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
 }
 
-/* PRIMEIRO QUADRO: AQUARELA */
+/* AQUARELA */
 .boas-vindas {
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 30px 22px;
+  padding: 25px;
   background:
     linear-gradient(
-      rgba(35, 49, 57, 0.22),
-      rgba(35, 49, 57, 0.22)
+      rgba(35, 49, 57, 0.20),
+      rgba(35, 49, 57, 0.20)
     ),
     url("IMG-20261128-WA0124(1).jpg")
     center center / cover no-repeat;
@@ -104,52 +118,68 @@ body {
 
 .boas-vindas-conteudo {
   max-width: 650px;
-  padding: 28px 22px;
   color: #fffdf8;
   text-shadow: 0 2px 12px rgba(0,0,0,0.55);
 }
 
 .boas-vindas h1 {
-  font-size: clamp(36px, 8vw, 58px);
+  font-size: clamp(35px, 8vw, 58px);
   font-weight: normal;
   line-height: 1.2;
-  margin: 0 0 22px;
 }
 
 .boas-vindas p {
-  font-size: 18px;
+  font-size: 19px;
   font-style: italic;
   line-height: 1.7;
 }
 
-/* BOTÃO NA ÚLTIMA FOTO */
+/* FRASES NAS FOTOS */
+.frase-foto {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 45px 22px 55px;
+  text-align: center;
+  color: #fffdf8;
+  font-size: clamp(20px, 5vw, 27px);
+  line-height: 1.5;
+  font-style: italic;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+  background: linear-gradient(
+    transparent,
+    rgba(0,0,0,0.58)
+  );
+}
+
+/* BOTÃO NO CONVITE */
 .entrar-site {
   position: absolute;
   left: 50%;
-  bottom: 35px;
+  bottom: 30px;
   transform: translateX(-50%);
   width: max-content;
   max-width: 90%;
-  padding: 15px 23px;
-  background: rgba(247, 243, 235, 0.94);
+  padding: 15px 22px;
+  background: rgba(247,243,235,0.96);
   color: #526b7d;
   border: 1px solid #b99d69;
   text-decoration: none;
   text-align: center;
   font-size: 16px;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  cursor: pointer;
 }
 
-.indicacao-fotos {
-  text-align: center;
-  padding: 18px 10px;
+/* CONTEÚDO DO SITE */
+#site {
+  display: none;
+  width: 100%;
+  min-height: 100vh;
   background: #f7f3eb;
-  color: #7b8e9a;
-  font-size: 13px;
-  font-style: italic;
 }
 
-/* MENU */
 nav {
   position: sticky;
   top: 0;
@@ -168,7 +198,6 @@ nav a {
   margin: 6px 8px;
 }
 
-/* SEÇÕES */
 section {
   max-width: 850px;
   margin: auto;
@@ -204,7 +233,6 @@ section h2 {
   color: #607d91;
 }
 
-/* BOTÕES E RODAPÉ */
 .botao {
   display: inline-block;
   padding: 13px 25px;
@@ -240,11 +268,11 @@ footer h2 {
 
 <body>
 
-<!-- ENVELOPE -->
+<!-- ENVELOPE INICIAL -->
 <div id="entrada">
   <img
     src="file_000000004ad8820e8dbd56cef1c6148f.png"
-    alt="Envelope do convite de Andreza e Fernando">
+    alt="Envelope de Andreza e Fernando">
 
   <button
     id="abrir"
@@ -253,20 +281,18 @@ footer h2 {
   </button>
 </div>
 
-<!-- SITE -->
-<main id="conteudo">
+<!-- SEQUÊNCIA DE ABERTURA -->
+<div id="abertura">
 
-  <!-- AQUARELA E FOTOS NA MESMA SEQUÊNCIA -->
   <div class="galeria" id="galeria">
 
-    <!-- PRIMEIRO QUADRO: AQUARELA -->
+    <!-- AQUARELA -->
     <div class="foto-slide boas-vindas">
       <div class="boas-vindas-conteudo">
         <h1>Seja bem-vindo à nossa história!</h1>
         <div class="detalhe"></div>
         <p>Um amor, uma promessa, para sempre.</p>
         <p>Andreza & Fernando</p>
-        <p>Deslize para o lado</p>
       </div>
     </div>
 
@@ -275,6 +301,10 @@ footer h2 {
       <img
         src="IMG-20261128-WA0136.jpg"
         alt="Momento especial de Andreza e Fernando">
+
+      <div class="frase-foto">
+        Deus escreveu nossos caminhos antes mesmo de nos encontrarmos.
+      </div>
     </div>
 
     <!-- FOTO 2 -->
@@ -282,6 +312,10 @@ footer h2 {
       <img
         src="IMG-20261128-WA0137.jpg"
         alt="Foto de Andreza e Fernando">
+
+      <div class="frase-foto">
+        O amor floresceu e transformou nossos dias.
+      </div>
     </div>
 
     <!-- FOTO 3 -->
@@ -289,27 +323,44 @@ footer h2 {
       <img
         src="IMG-20261128-WA0139.jpg"
         alt="Recordação do casal">
+
+      <div class="frase-foto">
+        Escolhemos caminhar juntos, com fé e amor.
+      </div>
     </div>
 
-    <!-- FOTO 4 E BOTÃO PARA ENTRAR NO SITE -->
+    <!-- FOTO 4 -->
     <div class="foto-slide">
       <img
         src="foto-andreza-fernando.jpg"
         alt="Andreza e Fernando">
 
-      <a class="entrar-site" href="#menu-site">
+      <div class="frase-foto">
+        E agora, queremos viver para sempre essa promessa.
+      </div>
+    </div>
+
+    <!-- CONVITE OFICIAL: ÚLTIMA TELA -->
+    <div class="foto-slide">
+      <img
+        src="IMG-20261128-WA0147.jpg"
+        alt="Convite oficial de Andreza e Fernando">
+
+      <button
+        class="entrar-site"
+        id="botaoEntrar"
+        type="button">
         Clique aqui para entrar no site
-      </a>
+      </button>
     </div>
 
   </div>
+</div>
 
-  <div class="indicacao-fotos">
-    Deslize para o lado para conhecer nossos momentos.
-  </div>
+<!-- CONTEÚDO PRINCIPAL DO SITE -->
+<main id="site">
 
-  <!-- MENU -->
-  <nav id="menu-site">
+  <nav>
     <a href="#historia">Nossa história</a>
     <a href="#cerimonia">O casamento</a>
     <a href="#traje">Traje</a>
@@ -323,6 +374,7 @@ footer h2 {
   <section id="historia">
     <h2>Nossa história</h2>
     <div class="detalhe"></div>
+
     <div class="caixa">
       Existem encontros que não acontecem por acaso.
       Deus, em Sua infinita bondade, conduz caminhos,
@@ -345,6 +397,7 @@ footer h2 {
   <section id="cerimonia">
     <h2>O grande dia</h2>
     <div class="detalhe"></div>
+
     <div class="caixa">
       <h3>Andreza & Fernando</h3>
       <p>19 de junho de 2027</p>
@@ -361,6 +414,7 @@ footer h2 {
   <section id="traje">
     <h2>Traje dos convidados</h2>
     <div class="detalhe"></div>
+
     <div class="caixa">
       <h3>Esporte Fino ou Social</h3>
       <p>
@@ -374,10 +428,11 @@ footer h2 {
     </div>
   </section>
 
-  <!-- CONFIRMAÇÃO -->
+  <!-- CONFIRMAÇÃO DE PRESENÇA -->
   <section id="confirmacao">
     <h2>Confirme sua presença</h2>
     <div class="detalhe"></div>
+
     <div class="caixa">
       <p>
         Sua presença é muito importante para nós!
@@ -393,6 +448,7 @@ footer h2 {
   <section id="presentes">
     <h2>Lista de presentes</h2>
     <div class="detalhe"></div>
+
     <div class="caixa">
       <p>
         O maior presente será ter você conosco.
@@ -435,6 +491,7 @@ footer h2 {
   <section id="local">
     <h2>Como chegar</h2>
     <div class="detalhe"></div>
+
     <div class="caixa">
       <p>Sítio Ágape</p>
       <p>Santa Isabel – SP</p>
@@ -454,16 +511,28 @@ footer h2 {
 </main>
 
 <script>
-const botaoAbrir = document.getElementById("abrir");
 const entrada = document.getElementById("entrada");
-const conteudo = document.getElementById("conteudo");
+const botaoAbrir = document.getElementById("abrir");
+const abertura = document.getElementById("abertura");
+const botaoEntrar = document.getElementById("botaoEntrar");
+const site = document.getElementById("site");
 
+/* ABRIR O ENVELOPE */
 botaoAbrir.addEventListener("click", function() {
   entrada.style.display = "none";
-  conteudo.style.display = "block";
+  abertura.style.display = "block";
+  document.body.style.overflow = "hidden";
+  window.scrollTo(0, 0);
+});
+
+/* ENTRAR NO SITE SOMENTE PELO BOTÃO DO CONVITE */
+botaoEntrar.addEventListener("click", function() {
+  abertura.style.display = "none";
+  site.style.display = "block";
+  document.body.style.overflow = "auto";
   window.scrollTo(0, 0);
 });
 </script>
 
 </body>
-</html>
+        </html>
