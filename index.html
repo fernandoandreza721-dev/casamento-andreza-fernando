@@ -2,811 +2,455 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8f5ef">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
 <title>Andreza & Fernando | Nosso Casamento</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --marfim: #f8f5ef;
-  --azul: #91aeca;
-  --azul-escuro: #647f9c;
-  --dourado: #b99a61;
-  --verde: #879789;
-  --texto: #5e6263;
+:root{
+  --rosa:#E8D9D4;
+  --verde:#DCE5D9;
+  --lavanda:#E9DDE9;
+  --pessego:#F2E4D5;
+  --azul-monograma:#91AFC9;
+  --ouro-monograma:#B99A61;
+  --texto:#494747;
+  --cinza:#777171;
+  --linha:#EAE6E4;
+  --serif:"Playfair Display",Georgia,serif;
+  --script:"Great Vibes",cursive;
+  --sans:"DM Sans",Arial,sans-serif;
 }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--texto);font-family:var(--sans);line-height:1.7}
+body.intro-open{overflow:hidden;touch-action:pan-x}
+button{font:inherit}
+img{display:block;max-width:100%}
+a{color:inherit}
+.hidden{display:none!important}
+.section{padding:80px 22px}
+.wrap{width:min(1050px,100%);margin:auto}
+.eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cinza)}
+.section-title{text-align:center;font:500 clamp(2rem,5vw,3rem)/1.2 var(--serif);margin:0 0 16px}
+.section-sub{text-align:center;max-width:650px;margin:0 auto 40px;color:var(--cinza)}
+.soft-rule{width:58px;height:2px;background:var(--rosa);margin:22px auto 28px}
 
-* {
-  box-sizing: border-box;
+/* Abertura */
+#intro{position:fixed;inset:0;z-index:1000;background:#fff;overflow:hidden}
+.intro-screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .6s}
+.intro-screen.active{opacity:1;visibility:visible}
+#envelope-screen{background:linear-gradient(145deg,#fff,#fbf8f7);cursor:pointer}
+.envelope-art{width:min(620px,92vw);position:relative;filter:drop-shadow(0 18px 32px rgba(70,55,55,.1))}
+.envelope-art img{width:100%}
+.envelope-hint{position:absolute;left:0;right:0;bottom:-48px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#817878}
+#welcome-screen{background:#fff url("IMG-20261128-WA0124(1).jpg") center/cover no-repeat}
+.welcome-card{background:rgba(255,255,255,.76);backdrop-filter:blur(3px);padding:35px 25px;max-width:680px}
+.welcome-card h1{font:400 clamp(2.6rem,8vw,5rem)/1.1 var(--script);margin:8px 0;color:#5e6262}
+.welcome-card p{font:1rem var(--serif);letter-spacing:.08em}
+#story-slides{background:#fff}
+.slide-track{position:absolute;inset:0;display:flex;transition:transform .55s;will-change:transform}
+.intro-slide{flex:0 0 100%;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:26px;position:relative}
+.photo-frame{width:min(760px,92vw);height:min(74vh,760px);display:flex;align-items:center;justify-content:center;position:relative}
+.photo-frame img{width:100%;height:100%;object-fit:contain}
+.photo-caption{position:absolute;bottom:3vh;left:18px;right:18px;text-align:center;background:rgba(255,255,255,.9);padding:12px 18px;font:italic clamp(1rem,2.8vw,1.3rem) var(--serif)}
+.slide-count{position:absolute;top:22px;right:24px;font-size:.75rem;color:#817878}
+.swipe-note{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#8a8280}
+.invite-image-link{display:block;width:min(760px,94vw);height:min(88vh,1000px)}
+.invite-image-link img{width:100%;height:100%;object-fit:contain}
+.invite-hint{position:absolute;bottom:10px;font-size:.7rem;color:#777}
+
+/* Monograma */
+.monogram{width:76px;height:76px;display:block;margin:0 auto}
+.monogram .letters{font-family:var(--script);font-size:34px;fill:var(--azul-monograma)}
+.monogram .amp{font-family:var(--serif);font-size:19px;fill:var(--ouro-monograma)}
+.monogram .heart{fill:none;stroke:var(--ouro-monograma);stroke-width:1.35}
+
+/* Cabeçalho */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--linha)}
+.header-inner{max-width:1120px;margin:auto;padding:10px 22px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand .monogram{width:48px;height:48px;margin:0}
+.brand-name{font:1.75rem var(--script);line-height:1;color:#555}
+.brand-date{font-size:.62rem;letter-spacing:.14em;color:var(--cinza)}
+.menu-wrap{position:relative}
+.menu-button{width:44px;height:44px;border:1px solid var(--linha);background:#fff;border-radius:50%;font-size:1.5rem;cursor:pointer;color:#666}
+.menu-panel{position:absolute;right:0;top:54px;width:min(285px,85vw);padding:10px;background:#fff;border:1px solid var(--linha);box-shadow:0 14px 35px #00000016;border-radius:8px}
+.menu-panel a{display:block;text-decoration:none;padding:11px 13px;border-radius:5px;font-size:.9rem}
+.menu-panel a:hover{background:#f7f3f2}
+
+/* Capa */
+.hero{min-height:570px;display:grid;place-items:center;text-align:center;padding:75px 22px;background:linear-gradient(135deg,rgba(232,217,212,.48),rgba(220,229,217,.45),rgba(233,221,233,.45),rgba(242,228,213,.48))}
+.hero-inner{max-width:760px}
+.hero .monogram{width:100px;height:100px;margin-bottom:15px}
+.hero h1{font:400 clamp(4rem,12vw,7.2rem)/.95 var(--script);margin:0;color:#555}
+.hero .tagline{font:1rem var(--serif);letter-spacing:.13em;margin:20px 0 28px}
+.hero-date{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+.hero-location{font-size:.88rem;color:var(--cinza);margin-top:8px}
+.pastel-line{display:flex;justify-content:center;gap:8px;margin:27px auto}
+.pastel-line span{width:28px;height:4px;border-radius:10px}
+.pastel-line span:nth-child(1){background:var(--rosa)}
+.pastel-line span:nth-child(2){background:var(--verde)}
+.pastel-line span:nth-child(3){background:var(--lavanda)}
+.pastel-line span:nth-child(4){background:var(--pessego)}
+
+/* Seções */
+.story-section{background:#fff}
+.story-card{max-width:780px;margin:auto;text-align:center;padding:40px 30px;border:1px solid var(--linha);background:linear-gradient(120deg,rgba(232,217,212,.2),rgba(233,221,233,.18),rgba(220,229,217,.2))}
+.story-card p{font:1.08rem/2 var(--serif);color:#625e5d}
+.date-section{background:linear-gradient(120deg,rgba(220,229,217,.48),rgba(242,228,213,.42))}
+.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:650px;margin:35px auto}
+.time-box{background:#ffffffd9;padding:20px 8px;border:1px solid #fff;border-radius:8px}
+.time-box strong{display:block;font:500 clamp(1.8rem,5vw,2.7rem) var(--serif);color:#6c7770}
+.time-box span{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--cinza)}
+.event-details{display:flex;justify-content:center;gap:35px;flex-wrap:wrap;margin-top:36px}
+.event-details div{text-align:center;min-width:130px}
+.event-details strong{display:block;font:1.2rem var(--serif)}
+.event-details span{font-size:.82rem;color:var(--cinza)}
+.location-section{background:#fff}
+.location-card{max-width:700px;margin:auto;text-align:center;padding:42px 25px;border-radius:8px;background:linear-gradient(135deg,rgba(233,221,233,.42),rgba(232,217,212,.35))}
+.location-card h3{font:1.8rem var(--serif);margin:0 0 8px}
+.location-card p{color:var(--cinza);margin:0}
+.attire-section{background:linear-gradient(135deg,rgba(242,228,213,.42),rgba(220,229,217,.38))}
+.attire-card{max-width:800px;margin:auto;background:#ffffffdc;padding:35px;border-radius:8px}
+.attire-card h3{font:1.55rem var(--serif);text-align:center;margin:0 0 10px}
+.attire-card p{text-align:center}
+.attire-colors{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+.color-chip{padding:8px 14px;border-radius:30px;font-size:.78rem;background:#f7f5f4;border:1px solid var(--linha)}
+.attire-note{font-size:.9rem;color:#686262}
+.rsvp-section{background:#fff}
+.rsvp-card{max-width:650px;margin:auto;text-align:center;border:1px solid var(--linha);padding:35px 25px}
+.rsvp-card p{color:var(--cinza)}
+.notice{font-size:.8rem!important;background:#f8f6f5;padding:12px;border-radius:5px}
+.gifts-section{background:linear-gradient(135deg,rgba(233,221,233,.38),rgba(242,228,213,.38))}
+.gift-card{max-width:650px;margin:auto;text-align:center;padding:35px;background:#ffffffd9;border-radius:8px}
+.verse-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.verse{padding:25px;background:#fff;border:1px solid var(--linha);text-align:center}
+.verse:nth-child(4n+1){background:rgba(232,217,212,.28)}
+.verse:nth-child(4n+2){background:rgba(220,229,217,.32)}
+.verse:nth-child(4n+3){background:rgba(233,221,233,.32)}
+.verse:nth-child(4n){background:rgba(242,228,213,.34)}
+.verse p{font:italic 1.05rem/1.7 var(--serif);margin:0 0 10px}
+.verse cite{font-size:.75rem;letter-spacing:.08em;font-style:normal;color:var(--cinza)}
+footer{text-align:center;padding:55px 20px;background:#fff;border-top:1px solid var(--linha)}
+footer .script{font-size:2.4rem;color:#62605f}
+footer p{font-size:.75rem;color:var(--cinza);letter-spacing:.08em}
+
+@media(max-width:600px){
+ .section{padding:65px 18px}
+ .hero{min-height:520px}
+ .countdown{gap:7px}
+ .time-box{padding:15px 4px}
+ .time-box span{font-size:.58rem}
+ .verse-grid{grid-template-columns:1fr}
+ .attire-card{padding:27px 18px}
+ .photo-frame{height:72vh}
 }
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  background: var(--marfim);
-  color: var(--texto);
-  font-family: 'Montserrat', sans-serif;
-}
-
-button {
-  font: inherit;
-}
-
-/* MONOGRAMA */
-
-.monograma {
-  width: 116px;
-  height: 116px;
-  border: 1.5px solid var(--dourado);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  color: var(--azul-escuro);
-  margin: 18px auto;
-}
-
-.monograma::before {
-  content: "♡";
-  position: absolute;
-  inset: -9px;
-  border: 1px solid var(--dourado);
-  border-radius: 50%;
-  color: var(--dourado);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: serif;
-  font-size: 126px;
-  line-height: 1;
-  pointer-events: none;
-}
-
-.monograma span {
-  font-family: 'Great Vibes', cursive;
-  font-size: 48px;
-  z-index: 1;
-}
-
-.monograma small {
-  color: var(--dourado);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 25px;
-  margin: 0 3px;
-  z-index: 1;
-}
-
-/* ENVELOPE */
-
-#tela-envelope {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: var(--marfim);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  padding: 12px;
-}
-
-#tela-envelope img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.toque-envelope {
-  position: absolute;
-  bottom: 8%;
-  left: 0;
-  right: 0;
-  text-align: center;
-  color: var(--azul-escuro);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 20px;
-  letter-spacing: 1px;
-  animation: respirar 1.8s infinite;
-}
-
-@keyframes respirar {
-  50% { opacity: .45; }
-}
-
-/* ABERTURA E FOTOS */
-
-#abertura {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  background: var(--marfim);
-  overflow: hidden;
-}
-
-#galeria {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  touch-action: pan-x;
-}
-
-#galeria::-webkit-scrollbar {
-  display: none;
-}
-
-.slide {
-  min-width: 100%;
-  width: 100%;
-  height: 100%;
-  flex: 0 0 100%;
-  scroll-snap-align: start;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: var(--marfim);
-}
-
-.slide img.foto {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.slide.boas-vindas {
-  background:
-    linear-gradient(rgba(248,245,239,.25), rgba(248,245,239,.25)),
-    url('IMG-20261128-WA0124(1).jpg') center/cover no-repeat;
-  text-align: center;
-  padding: 30px;
-}
-
-.mensagem-abertura {
-  max-width: 600px;
-  color: var(--azul-escuro);
-  text-shadow: 0 1px 8px rgba(255,255,255,.7);
-}
-
-.mensagem-abertura h1 {
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(48px, 10vw, 76px);
-  font-weight: 400;
-  margin: 0 0 12px;
-}
-
-.mensagem-abertura p {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 23px;
-  letter-spacing: 2px;
-}
-
-.frase-foto {
-  position: absolute;
-  bottom: 8%;
-  left: 6%;
-  right: 6%;
-  padding: 18px 15px;
-  color: white;
-  text-align: center;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(23px, 5vw, 32px);
-  background: rgba(40, 48, 55, .42);
-  border-radius: 4px;
-  text-shadow: 0 1px 5px rgba(0,0,0,.4);
-}
-
-/* CONVITE FINAL */
-
-.slide.convite {
-  background: var(--marfim);
-  padding: 0;
-}
-
-.convite-link {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.convite-link img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-/* SITE PRINCIPAL */
-
-#site {
-  display: none;
-  min-height: 100vh;
-  padding-bottom: 40px;
-}
-
-.topo {
-  min-height: 430px;
-  padding: 65px 20px 45px;
-  text-align: center;
-  background:
-    linear-gradient(rgba(248,245,239,.78), rgba(248,245,239,.86)),
-    url('IMG-20261128-WA0124(1).jpg') center/cover no-repeat;
-}
-
-.topo .monograma {
-  margin-bottom: 28px;
-}
-
-.nomes {
-  color: var(--azul-escuro);
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(55px, 12vw, 82px);
-  font-weight: 400;
-  margin: 0;
-}
-
-.subtitulo {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 23px;
-  letter-spacing: 2px;
-  color: var(--dourado);
-  margin-top: 8px;
-}
-
-.data-topo {
-  margin-top: 25px;
-  font-size: 13px;
-  letter-spacing: 3px;
-}
-
-/* MENU DE TRÊS PONTINHOS */
-
-.menu-area {
-  position: fixed;
-  top: 14px;
-  right: 16px;
-  z-index: 80;
-}
-
-.menu-botao {
-  width: 45px;
-  height: 45px;
-  border: 1px solid rgba(185,154,97,.6);
-  border-radius: 50%;
-  background: rgba(248,245,239,.94);
-  color: var(--azul-escuro);
-  font-size: 27px;
-  cursor: pointer;
-  line-height: 1;
-}
-
-.menu-links {
-  display: none;
-  position: absolute;
-  top: 52px;
-  right: 0;
-  width: 230px;
-  background: #fffdf9;
-  border: 1px solid #e7ddca;
-  box-shadow: 0 5px 22px rgba(0,0,0,.12);
-  padding: 10px 0;
-  border-radius: 8px;
-}
-
-.menu-links.aberto {
-  display: block;
-}
-
-.menu-links a {
-  display: block;
-  padding: 12px 17px;
-  text-decoration: none;
-  color: var(--texto);
-  font-size: 12px;
-  letter-spacing: .5px;
-}
-
-.menu-links a:hover {
-  background: #f1eee7;
-  color: var(--azul-escuro);
-}
-
-/* SEÇÕES */
-
-.secao {
-  max-width: 850px;
-  margin: 0 auto;
-  padding: 65px 23px;
-  text-align: center;
-  scroll-margin-top: 35px;
-}
-
-.secao h2 {
-  color: var(--azul-escuro);
-  font-family: 'Great Vibes', cursive;
-  font-size: 49px;
-  font-weight: 400;
-  margin: 0 0 22px;
-}
-
-.secao p {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 21px;
-  line-height: 1.7;
-  margin: 10px auto;
-}
-
-.detalhe {
-  width: 65px;
-  height: 1px;
-  background: var(--dourado);
-  margin: 25px auto;
-}
-
-.foto-secao {
-  width: 100%;
-  max-width: 470px;
-  max-height: 470px;
-  object-fit: cover;
-  margin: 20px auto;
-  display: block;
-  border-radius: 3px;
-}
-
-/* CONTAGEM REGRESSIVA */
-
-.contagem {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
-}
-
-.tempo {
-  min-width: 72px;
-  padding: 15px 9px;
-  border: 1px solid rgba(185,154,97,.6);
-  background: rgba(255,255,255,.45);
-}
-
-.tempo strong {
-  display: block;
-  color: var(--azul-escuro);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 30px;
-  font-weight: 500;
-}
-
-.tempo span {
-  font-size: 9px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-/* TRAJE */
-
-.paleta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 13px;
-  margin: 25px auto;
-}
-
-.cor-item {
-  width: 75px;
-  font-size: 10px;
-}
-
-.amostra {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  margin: 0 auto 8px;
-  border: 1px solid rgba(0,0,0,.12);
-}
-
-.aviso {
-  max-width: 600px;
-  margin: 22px auto;
-  padding: 18px;
-  background: rgba(145,174,202,.12);
-  border-left: 2px solid var(--azul);
-  font-size: 13px;
-  line-height: 1.8;
-  text-align: left;
-}
-
-.calçados {
-  max-width: 650px;
-  margin: 25px auto 0;
-  padding: 20px;
-  border: 1px solid rgba(185,154,97,.55);
-  background: rgba(255,255,255,.35);
-  text-align: left;
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-/* BOTÕES E RODAPÉ */
-
-.botao {
-  display: inline-block;
-  margin: 15px 5px;
-  padding: 13px 24px;
-  border: 1px solid var(--dourado);
-  background: transparent;
-  color: var(--azul-escuro);
-  text-decoration: none;
-  font-size: 11px;
-  letter-spacing: 1px;
-  cursor: pointer;
-}
-
-.rodape {
-  padding: 45px 20px;
-  text-align: center;
-  background: #eeece5;
-  color: var(--azul-escuro);
-}
-
-.rodape .nomes {
-  font-size: 48px;
-}
-
-@media (max-width: 480px) {
-  .topo { min-height: 390px; }
-  .secao { padding: 52px 20px; }
-  .frase-foto { bottom: 7%; }
+@media(prefers-reduced-motion:reduce){
+ *{scroll-behavior:auto!important;transition:none!important}
 }
 </style>
 </head>
 
-<body>
+<body class="intro-open">
 
-<!-- ENVELOPE INICIAL -->
-<div id="tela-envelope" onclick="abrirEnvelope()">
-  <img src="file_000000004ad8820e8dbd56cef1c6148f.png"
-       alt="Envelope de casamento Andreza e Fernando">
-  <div class="toque-envelope">Toque para abrir nosso convite</div>
+<div id="intro">
+  <section class="intro-screen active" id="envelope-screen">
+    <div class="envelope-art">
+      <img src="file_000000004ad8820e8dbd56cef1c6148f.png" alt="Envelope do casamento de Andreza e Fernando">
+      <div class="envelope-hint">Toque para abrir</div>
+    </div>
+  </section>
+
+  <section class="intro-screen" id="welcome-screen">
+    <div class="welcome-card">
+      <p class="eyebrow">Andreza & Fernando</p>
+      <h1>Seja bem-vindo à nossa história!</h1>
+      <p>Um amor, uma promessa, para sempre</p>
+      <div class="pastel-line"><span></span><span></span><span></span><span></span></div>
+    </div>
+  </section>
+
+  <section class="intro-screen" id="story-slides">
+    <div class="slide-track" id="slide-track">
+      <article class="intro-slide"><div class="photo-frame">
+        <img src="IMG-20261128-WA0136.jpg" alt="Andreza e Fernando">
+        <div class="photo-caption">Deus escreveu nossos caminhos antes mesmo de nos encontrarmos.</div>
+      </div></article>
+      <article class="intro-slide"><div class="photo-frame">
+        <img src="IMG-20261128-WA0137.jpg" alt="Andreza e Fernando juntos">
+        <div class="photo-caption">O amor floresceu e transformou nossos dias.</div>
+      </div></article>
+      <article class="intro-slide"><div class="photo-frame">
+        <img src="IMG-20261128-WA0139.jpg" alt="Um momento especial do casal">
+        <div class="photo-caption">Escolhemos caminhar juntos, com fé e amor.</div>
+      </div></article>
+      <article class="intro-slide"><div class="photo-frame">
+        <img src="foto-andreza-fernando.jpg" alt="Andreza e Fernando">
+        <div class="photo-caption">E agora, queremos viver para sempre essa promessa.</div>
+      </div></article>
+    </div>
+    <div class="slide-count" id="slide-count">1 / 4</div>
+    <div class="swipe-note">Deslize para o lado para continuar</div>
+  </section>
+
+  <section class="intro-screen" id="invite-screen">
+    <a class="invite-image-link" href="#" id="enter-site" aria-label="Entrar no site do casamento">
+      <img src="IMG-20261128-WA0147.jpg" alt="Convite de casamento de Andreza e Fernando">
+    </a>
+    <div class="invite-hint">Toque no convite para entrar</div>
+  </section>
 </div>
 
-<!-- ABERTURA COM FOTOS -->
-<div id="abertura">
-  <div id="galeria">
+<header class="site-header hidden" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#inicio">
+      <svg class="monogram" viewBox="0 0 100 100" aria-label="Monograma A e F">
+        <path class="heart" d="M50 86 C39 75 13 55 13 34 C13 13 39 8 50 29 C61 8 87 13 87 34 C87 55 61 75 50 86Z"/>
+        <text class="letters" x="28" y="58">A</text><text class="amp" x="48" y="57">&amp;</text><text class="letters" x="61" y="69">F</text>
+      </svg>
+      <span><span class="brand-name">Andreza & Fernando</span><br><span class="brand-date">19.06.2027</span></span>
+    </a>
+    <div class="menu-wrap">
+      <button class="menu-button" id="menu-button" aria-label="Abrir menu" aria-expanded="false">⋮</button>
+      <nav class="menu-panel hidden" id="menu-panel">
+        <a href="#historia">Nossa história</a>
+        <a href="#data">Data e horário</a>
+        <a href="#local">Localização</a>
+        <a href="#traje">Traje dos convidados</a>
+        <a href="#presenca">Confirmação de presença</a>
+        <a href="#presentes">Lista de presentes</a>
+        <a href="#versiculos">Versículos e mensagens</a>
+      </nav>
+    </div>
+  </div>
+</header>
 
-    <section class="slide boas-vindas">
-      <div class="mensagem-abertura">
-        <div class="monograma">
-          <span>A</span><small>&</small><span>F</span>
+<main class="hidden" id="main-site">
+  <section class="hero" id="inicio">
+    <div class="hero-inner">
+      <svg class="monogram" viewBox="0 0 100 100" aria-label="Monograma A e F">
+        <path class="heart" d="M50 86 C39 75 13 55 13 34 C13 13 39 8 50 29 C61 8 87 13 87 34 C87 55 61 75 50 86Z"/>
+        <text class="letters" x="28" y="58">A</text><text class="amp" x="48" y="57">&amp;</text><text class="letters" x="61" y="69">F</text>
+      </svg>
+      <h1>Andreza & Fernando</h1>
+      <p class="tagline">Um amor, uma promessa, para sempre</p>
+      <div class="hero-date">19 de junho de 2027 · 15 horas</div>
+      <div class="hero-location">Sítio Ágape · Santa Isabel – SP</div>
+      <div class="pastel-line"><span></span><span></span><span></span><span></span></div>
+    </div>
+  </section>
+
+  <section class="section story-section" id="historia">
+    <div class="wrap">
+      <p class="eyebrow" style="text-align:center">Com a bênção de Deus</p>
+      <h2 class="section-title">Nossa história</h2>
+      <div class="soft-rule"></div>
+      <div class="story-card">
+        <p>Existem encontros que parecem escritos pelas mãos de Deus. Antes mesmo de nossos caminhos se cruzarem, Ele já preparava cada detalhe desta história.</p>
+        <p>Com fé, carinho e amor, aprendemos que caminhar juntos é escolher um ao outro todos os dias. Agora, queremos celebrar essa promessa ao lado das pessoas que fazem parte da nossa vida.</p>
+        <p>Será uma alegria compartilhar esse momento tão especial com você!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section date-section" id="data">
+    <div class="wrap">
+      <p class="eyebrow" style="text-align:center">Está chegando o grande dia</p>
+      <h2 class="section-title">Reserve esta data</h2>
+      <p class="section-sub">19 de junho de 2027 · A cerimônia começa às 15h.</p>
+      <div class="countdown">
+        <div class="time-box"><strong id="days">—</strong><span>Dias</span></div>
+        <div class="time-box"><strong id="hours">—</strong><span>Horas</span></div>
+        <div class="time-box"><strong id="minutes">—</strong><span>Minutos</span></div>
+        <div class="time-box"><strong id="seconds">—</strong><span>Segundos</span></div>
+      </div>
+      <div class="event-details">
+        <div><strong>19.06.2027</strong><span>Sábado</span></div>
+        <div><strong>15h</strong><span>Horário da cerimônia</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section location-section" id="local">
+    <div class="wrap">
+      <p class="eyebrow" style="text-align:center">Esperamos por você</p>
+      <h2 class="section-title">Onde será?</h2>
+      <div class="location-card">
+        <h3>Sítio Ágape</h3>
+        <p>Santa Isabel – São Paulo</p>
+        <p style="margin-top:15px;font-size:.85rem">A cerimônia está marcada para as 15h.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section attire-section" id="traje">
+    <div class="wrap">
+      <p class="eyebrow" style="text-align:center">Para celebrar com elegância e conforto</p>
+      <h2 class="section-title">Traje dos convidados</h2>
+      <div class="attire-card">
+        <h3>Esporte Fino ou Social</h3>
+        <p><strong>Esporte Fino</strong> (elegante e arrumado, sem exigir traje de gala) ou <strong>Social</strong> (mais formal, com vestidos, ternos ou conjuntos elegantes).</p>
+        <p>Pedimos, com carinho, que evitem branco, off-white, marfim e tons muito próximos do branco.</p>
+        <div class="attire-colors">
+          <span class="color-chip">Vinho</span>
+          <span class="color-chip">Terracota</span>
+          <span class="color-chip">Azul-marinho</span>
+          <span class="color-chip">Verde-esmeralda</span>
+          <span class="color-chip">Preto</span>
+          <span class="color-chip">Cinza-chumbo</span>
+          <span class="color-chip">Caramelo</span>
+          <span class="color-chip">Roxo-uva</span>
         </div>
-        <h1>Seja bem-vindo à nossa história!</h1>
-        <p>Um amor, uma promessa, para sempre</p>
+        <p class="attire-note">Queremos ver nossas convidadas lindas de salto ou sandálias! Como nosso casamento será em um sítio, recomendamos optar por saltos grossos, plataformas ou sandálias confortáveis. E não se esqueçam de levar seus chinelos para trocar durante a festa e aproveitar cada momento com conforto!</p>
       </div>
-    </section>
-
-    <section class="slide">
-      <img class="foto" src="IMG-20261128-WA0136.jpg" alt="Andreza e Fernando">
-      <div class="frase-foto">
-        Deus escreveu nossos caminhos antes mesmo de nos encontrarmos.
-      </div>
-    </section>
-
-    <section class="slide">
-      <img class="foto" src="IMG-20261128-WA0137.jpg" alt="Nossa história de amor">
-      <div class="frase-foto">
-        O amor floresceu e transformou nossos dias.
-      </div>
-    </section>
-
-    <section class="slide">
-      <img class="foto" src="IMG-20261128-WA0139.jpg" alt="Nossa caminhada juntos">
-      <div class="frase-foto">
-        Escolhemos caminhar juntos, com fé e amor.
-      </div>
-    </section>
-
-    <section class="slide">
-      <img class="foto" src="foto-andreza-fernando.jpg" alt="Andreza e Fernando">
-      <div class="frase-foto">
-        E agora, queremos viver para sempre essa promessa.
-      </div>
-    </section>
-
-    <!-- A IMAGEM DO CONVITE É O PRÓPRIO ACESSO -->
-    <section class="slide convite">
-      <button class="convite-link"
-              onclick="entrarNoSite()"
-              aria-label="Entrar no site do casamento">
-        <img src="IMG-20261128-WA0147.jpg"
-             alt="Convite de casamento de Andreza e Fernando. Toque para entrar no site.">
-      </button>
-    </section>
-
-  </div>
-</div>
-
-<!-- SITE PRINCIPAL -->
-<div id="site">
-
-  <div class="menu-area">
-    <button class="menu-botao" onclick="alternarMenu()" aria-label="Abrir menu">⋮</button>
-    <nav class="menu-links" id="menuLinks">
-      <a href="#historia" onclick="fecharMenu()">Nossa história</a>
-      <a href="#data" onclick="fecharMenu()">Data e horário</a>
-      <a href="#local" onclick="fecharMenu()">Localização</a>
-      <a href="#traje" onclick="fecharMenu()">Traje dos convidados</a>
-      <a href="#presenca" onclick="fecharMenu()">Confirmação de presença</a>
-      <a href="#presentes" onclick="fecharMenu()">Lista de presentes</a>
-      <a href="#versiculos" onclick="fecharMenu()">Versículos e mensagens</a>
-    </nav>
-  </div>
-
-  <header class="topo">
-    <div class="monograma">
-      <span>A</span><small>&</small><span>F</span>
     </div>
-    <h1 class="nomes">Andreza & Fernando</h1>
-    <div class="subtitulo">Um amor, uma promessa, para sempre</div>
-    <div class="data-topo">19 • 06 • 2027</div>
-  </header>
-
-  <section class="secao" id="historia">
-    <h2>Nossa história</h2>
-    <div class="detalhe"></div>
-    <p>
-      Existem encontros que não são por acaso. Deus, em Sua infinita
-      sabedoria, preparou nossos caminhos e nos permitiu encontrar
-      um no outro um amor para compartilhar a vida.
-    </p>
-    <p>
-      Entre sonhos, aprendizados, fé e carinho, escolhemos caminhar
-      juntos, construir nossa família e colocar Deus no centro
-      da nossa união.
-    </p>
-    <p>
-      Agora queremos celebrar essa promessa ao lado das pessoas
-      que fazem parte da nossa história.
-    </p>
-    <img class="foto-secao"
-         src="IMG-20261128-WA0136.jpg"
-         alt="Andreza e Fernando">
   </section>
 
-  <section class="secao" id="data" style="background:#f0eee8;">
-    <h2>Nosso grande dia</h2>
-    <div class="detalhe"></div>
-    <p>19 de junho de 2027</p>
-    <p>Às 15 horas</p>
-    <p>Esperamos vocês para celebrar esse momento tão especial!</p>
-
-    <div class="contagem">
-      <div class="tempo"><strong id="dias">0</strong><span>Dias</span></div>
-      <div class="tempo"><strong id="horas">0</strong><span>Horas</span></div>
-      <div class="tempo"><strong id="minutos">0</strong><span>Minutos</span></div>
-      <div class="tempo"><strong id="segundos">0</strong><span>Segundos</span></div>
+  <section class="section rsvp-section" id="presenca">
+    <div class="wrap">
+      <p class="eyebrow" style="text-align:center">Sua presença é muito especial</p>
+      <h2 class="section-title">Confirmação de presença</h2>
+      <div class="rsvp-card">
+        <p>Em breve, disponibilizaremos aqui o canal para confirmar sua presença.</p>
+        <p class="notice">A confirmação ainda precisa ser conectada a um serviço de recebimento de respostas. Este site estático do GitHub Pages, sozinho, não armazena confirmações de forma privada.</p>
+      </div>
     </div>
   </section>
 
-  <section class="secao" id="local">
-    <h2>Localização</h2>
-    <div class="detalhe"></div>
-    <p><strong>Sítio Ágape</strong></p>
-    <p>Santa Isabel – SP</p>
-    <p>19 de junho de 2027, às 15h.</p>
-    <p>Será uma alegria receber vocês nesse lugar tão especial!</p>
-    <p style="font-size:14px;">
-      O endereço completo e as orientações de chegada poderão ser
-      acrescentados aqui quando estiverem disponíveis.
-    </p>
-  </section>
-
-  <section class="secao" id="traje" style="background:#f0eee8;">
-    <h2>Traje dos convidados</h2>
-    <div class="detalhe"></div>
-
-    <p><strong>Esporte Fino ou Social</strong></p>
-    <p>
-      Esporte Fino: elegante e arrumado, sem exigir traje de gala.
-      Social: mais formal, com vestidos, ternos ou conjuntos elegantes.
-    </p>
-
-    <p style="margin-top:28px;">Sugestões de cores:</p>
-
-    <div class="paleta">
-      <div class="cor-item">
-        <div class="amostra" style="background:#722f3e;"></div>Vinho
-      </div>
-      <div class="cor-item">
-        <div class="amostra" style="background:#b96745;"></div>Terracota
-      </div>
-      <div class="cor-item">
-        <div class="amostra" style="background:#243b59;"></div>Azul-marinho
-      </div>
-      <div class="cor-item">
-        <div class="amostra" style="background:#176b50;"></div>Verde-esmeralda
-      </div>
-      <div class="cor-item">
-        <div class="amostra" style="background:#292929;"></div>Preto
-      </div>
-      <div class="cor-item">
-        <div class="amostra" style="background:#55565a;"></div>Cinza-chumbo
-      </div>
-      <div class="cor-item">
-        <div class="amostra" style="background:#a66f43;"></div>Caramelo
-      </div>
-      <div class="cor-item">
-        <div class="amostra" style="background:#59335f;"></div>Roxo-uva
+  <section class="section gifts-section" id="presentes">
+    <div class="wrap">
+      <p class="eyebrow" style="text-align:center">Um carinho em forma de presente</p>
+      <h2 class="section-title">Lista de presentes</h2>
+      <div class="gift-card">
+        <p>Preparamos este espaço com carinho. Em breve, incluiremos as informações da nossa lista de presentes.</p>
+        <p class="notice">As informações de presentes e a chave Pix serão adicionadas quando estiverem definidas.</p>
       </div>
     </div>
+  </section>
 
-    <div class="aviso">
-      Pedimos, com carinho, que evitem branco, off-white, marfim
-      e tons muito próximos ao branco, para preservar a proposta
-      visual do casamento.
+  <section class="section" id="versiculos">
+    <div class="wrap">
+      <p class="eyebrow" style="text-align:center">O amor que vem de Deus</p>
+      <h2 class="section-title">Versículos e mensagens</h2>
+      <p class="section-sub">Palavras que representam a fé e a promessa que queremos levar para a vida a dois.</p>
+      <div class="verse-grid">
+        <div class="verse"><p>“O amor é paciente, o amor é bondoso.”</p><cite>1 Coríntios 13:4</cite></div>
+        <div class="verse"><p>“Assim, eles já não são dois, mas sim uma só carne. Portanto, o que Deus uniu, ninguém separe.”</p><cite>Mateus 19:6</cite></div>
+        <div class="verse"><p>“Acima de tudo, porém, revistam-se do amor, que é o elo perfeito.”</p><cite>Colossenses 3:14</cite></div>
+        <div class="verse"><p>“Melhor é serem dois do que um.”</p><cite>Eclesiastes 4:9</cite></div>
+      </div>
+      <p style="text-align:center;font:italic 1.1rem var(--serif);margin:35px auto 0;max-width:700px">“Se for pra viver, que viva em harmonia. Se for pra amar, que ame todo dia. Se for pra chorar, que seja de alegria!”</p>
     </div>
-
-    <div class="calçados">
-      <strong>Calçados:</strong><br>
-      Queremos ver nossas convidadas lindas de salto ou sandálias!
-      Como nosso casamento será em um sítio, recomendamos optar
-      por saltos grossos, plataformas ou sandálias confortáveis.
-      E não se esqueçam de levar seus chinelos para trocar durante
-      a festa e aproveitar cada momento com conforto!
-    </div>
   </section>
+</main>
 
-  <section class="secao" id="presenca">
-    <h2>Confirmação de presença</h2>
-    <div class="detalhe"></div>
-    <p>
-      Sua presença é muito importante para nós!
-      Em breve, disponibilizaremos o link para confirmação.
-    </p>
-    <p style="font-size:14px;">
-      Este espaço ainda precisa ser conectado a um formulário
-      de confirmação para registrar as respostas.
-    </p>
-  </section>
-
-  <section class="secao" id="presentes" style="background:#f0eee8;">
-    <h2>Lista de presentes</h2>
-    <div class="detalhe"></div>
-    <p>
-      O maior presente será celebrar esse dia com vocês.
-      Caso desejem nos presentear, em breve compartilharemos
-      as informações da nossa lista de presentes.
-    </p>
-  </section>
-
-  <section class="secao" id="versiculos">
-    <h2>Versículos e mensagens</h2>
-    <div class="detalhe"></div>
-
-    <p>“O amor é paciente, o amor é bondoso.”</p>
-    <p><strong>1 Coríntios 13:4</strong></p>
-
-    <div class="detalhe"></div>
-
-    <p>
-      “Assim, eles já não são dois, mas sim uma só carne.
-      Portanto, o que Deus uniu, ninguém separe.”
-    </p>
-    <p><strong>Mateus 19:6</strong></p>
-
-    <div class="detalhe"></div>
-
-    <p>
-      “Acima de tudo, porém, revistam-se do amor,
-      que é o elo perfeito.”
-    </p>
-    <p><strong>Colossenses 3:14</strong></p>
-
-    <div class="detalhe"></div>
-
-    <p>“Melhor é serem dois do que um.”</p>
-    <p><strong>Eclesiastes 4:9</strong></p>
-
-    <div class="detalhe"></div>
-
-    <p>
-      Se for pra viver, que viva em harmonia.<br>
-      Se for pra amar, que ame todo dia.<br>
-      Se for pra chorar, que seja de alegria!
-    </p>
-  </section>
-
-  <footer class="rodape">
-    <div class="monograma">
-      <span>A</span><small>&</small><span>F</span>
-    </div>
-    <h2 class="nomes">Andreza & Fernando</h2>
-    <p>19 de junho de 2027</p>
-    <p>Com amor, esperamos vocês!</p>
-  </footer>
-
-</div>
+<footer class="hidden" id="site-footer">
+  <svg class="monogram" viewBox="0 0 100 100" aria-label="Monograma A e F">
+    <path class="heart" d="M50 86 C39 75 13 55 13 34 C13 13 39 8 50 29 C61 8 87 13 87 34 C87 55 61 75 50 86Z"/>
+    <text class="letters" x="28" y="58">A</text><text class="amp" x="48" y="57">&amp;</text><text class="letters" x="61" y="69">F</text>
+  </svg>
+  <div class="script">Andreza & Fernando</div>
+  <p>19 DE JUNHO DE 2027 · UM AMOR, UMA PROMESSA, PARA SEMPRE</p>
+</footer>
 
 <script>
-function abrirEnvelope() {
-  document.getElementById('tela-envelope').style.display = 'none';
-  document.getElementById('abertura').style.display = 'block';
-  document.body.style.overflow = 'hidden';
-  document.getElementById('galeria').scrollLeft = 0;
-}
+(() => {
+  const intro=document.getElementById('intro');
+  const envelope=document.getElementById('envelope-screen');
+  const welcome=document.getElementById('welcome-screen');
+  const slidesScreen=document.getElementById('story-slides');
+  const invite=document.getElementById('invite-screen');
+  const track=document.getElementById('slide-track');
+  const slideCount=document.getElementById('slide-count');
+  const total=4;
+  let current=0,startX=0,startY=0,welcomeTimer;
 
-function entrarNoSite() {
-  document.getElementById('abertura').style.display = 'none';
-  document.getElementById('site').style.display = 'block';
-  document.body.style.overflow = 'auto';
-  window.scrollTo(0, 0);
-  atualizarContagem();
-}
-
-function alternarMenu() {
-  document.getElementById('menuLinks').classList.toggle('aberto');
-}
-
-function fecharMenu() {
-  document.getElementById('menuLinks').classList.remove('aberto');
-}
-
-/* CONTAGEM REGRESSIVA PARA 19/06/2027 ÀS 15H */
-function atualizarContagem() {
-  const destino = new Date('2027-06-19T15:00:00-03:00').getTime();
-  const agora = new Date().getTime();
-  const diferenca = destino - agora;
-
-  if (diferenca <= 0) {
-    document.getElementById('dias').textContent = '0';
-    document.getElementById('horas').textContent = '0';
-    document.getElementById('minutos').textContent = '0';
-    document.getElementById('segundos').textContent = '0';
-    return;
+  function showScreen(screen){
+    [envelope,welcome,slidesScreen,invite].forEach(s=>s.classList.remove('active'));
+    screen.classList.add('active');
   }
 
-  const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
-  const horas = Math.floor((diferenca / (1000 * 60 * 60)) % 24);
-  const minutos = Math.floor((diferenca / (1000 * 60)) % 60);
-  const segundos = Math.floor((diferenca / 1000) % 60);
+  envelope.addEventListener('click',()=>{
+    showScreen(welcome);
+    clearTimeout(welcomeTimer);
+    welcomeTimer=setTimeout(()=>showScreen(slidesScreen),3400);
+  });
 
-  document.getElementById('dias').textContent = dias;
-  document.getElementById('horas').textContent = horas;
-  document.getElementById('minutos').textContent = minutos;
-  document.getElementById('segundos').textContent = segundos;
-}
-
-setInterval(atualizarContagem, 1000);
-atualizarContagem();
-
-/* FECHAR MENU AO CLICAR FORA */
-document.addEventListener('click', function(event) {
-  const menu = document.querySelector('.menu-area');
-  if (menu && !menu.contains(event.target)) {
-    fecharMenu();
+  function updateSlide(){
+    track.style.transform=`translateX(-${current*100}%)`;
+    slideCount.textContent=`${current+1} / ${total}`;
   }
-});
+
+  function advance(dx,dy){
+    if(Math.abs(dx)<38 || Math.abs(dx)<Math.abs(dy)*1.15)return;
+    if(dx<0 && current<total-1){current++;updateSlide();}
+    else if(dx>0 && current>0){current--;updateSlide();}
+    else if(dx<0 && current===total-1){showScreen(invite);}
+  }
+
+  slidesScreen.addEventListener('touchstart',e=>{
+    startX=e.changedTouches[0].clientX;
+    startY=e.changedTouches[0].clientY;
+  },{passive:true});
+
+  slidesScreen.addEventListener('touchend',e=>{
+    advance(e.changedTouches[0].clientX-startX,e.changedTouches[0].clientY-startY);
+  },{passive:true});
+
+  slidesScreen.addEventListener('mousedown',e=>{startX=e.clientX;startY=e.clientY;});
+  slidesScreen.addEventListener('mouseup',e=>advance(e.clientX-startX,e.clientY-startY));
+
+  document.getElementById('enter-site').addEventListener('click',e=>{
+    e.preventDefault();
+    intro.classList.add('hidden');
+    document.body.classList.remove('intro-open');
+    document.getElementById('site-header').classList.remove('hidden');
+    document.getElementById('main-site').classList.remove('hidden');
+    document.getElementById('site-footer').classList.remove('hidden');
+    window.scrollTo(0,0);
+  });
+
+  const menuButton=document.getElementById('menu-button');
+  const menuPanel=document.getElementById('menu-panel');
+
+  menuButton.addEventListener('click',()=>{
+    const opening=menuPanel.classList.contains('hidden');
+    menuPanel.classList.toggle('hidden');
+    menuButton.setAttribute('aria-expanded',String(opening));
+  });
+
+  menuPanel.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    menuPanel.classList.add('hidden');
+    menuButton.setAttribute('aria-expanded','false');
+  }));
+
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('.menu-wrap')){
+      menuPanel.classList.add('hidden');
+      menuButton.setAttribute('aria-expanded','false');
+    }
+  });
+
+  const weddingDate=new Date('2027-06-19T15:00:00-03:00').getTime();
+
+  function tick(){
+    let diff=Math.max(0,weddingDate-Date.now());
+    const d=Math.floor(diff/86400000);diff%=86400000;
+    const h=Math.floor(diff/3600000);diff%=3600000;
+    const m=Math.floor(diff/60000);diff%=60000;
+    const s=Math.floor(diff/1000);
+    document.getElementById('days').textContent=d;
+    document.getElementById('hours').textContent=String(h).padStart(2,'0');
+    document.getElementById('minutes').textContent=String(m).padStart(2,'0');
+    document.getElementById('seconds').textContent=String(s).padStart(2,'0');
+  }
+  tick();
+  setInterval(tick,1000);
+})();
 </script>
-
 </body>
 </html>
