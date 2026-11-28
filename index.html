@@ -159,6 +159,35 @@
       }
 
       .fotos {
+.galeria {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 15px 5px 25px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.foto-galeria {
+  flex: 0 0 82%;
+  min-height: 260px;
+  background: #e7e3db;
+  border: 8px solid #fffdf8;
+  box-shadow: 0 3px 12px rgba(70, 80, 85, 0.10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7d8990;
+  font-style: italic;
+  scroll-snap-align: center;
+}
+
+.legenda-galeria {
+  font-size: 13px;
+  font-style: italic;
+  color: #7d8990;
+}
+        
         grid-template-columns: 1fr 1fr;
       }
     }
@@ -216,17 +245,23 @@
       </div>
     </section>
 
-    <section id="fotos">
-      <h2>Nossos momentos</h2>
-      <div class="detalhe"></div>
-      <p>Em breve, compartilharemos nossas fotos com vocês.</p>
-      <div class="fotos">
-        <div class="foto">Nossa foto 1</div>
-        <div class="foto">Nossa foto 2</div>
-        <div class="foto">Nossa foto 3</div>
-        <div class="foto">Nossa foto 4</div>
-      </div>
-    </section>
+<section id="fotos">
+  <h2>Nossos momentos</h2>
+  <div class="detalhe"></div>
+  <p>Um pouquinho da nossa história em imagens.</p>
+
+  <div class="galeria">
+    <div class="foto-galeria">Nossa foto 1</div>
+    <div class="foto-galeria">Nossa foto 2</div>
+    <div class="foto-galeria">Nossa foto 3</div>
+    <div class="foto-galeria">Nossa foto 4</div>
+  </div>
+
+  <p class="legenda-galeria">
+    Deslize para o lado para ver nossos momentos.
+  </p>
+</section>
+    
 
     <section id="cerimonia">
       <h2>O grande dia</h2>
