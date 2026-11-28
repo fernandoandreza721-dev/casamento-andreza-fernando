@@ -2,9 +2,14 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>Andreza & Fernando | Nosso Casamento</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+
 <style>
 :root{
   --rosa:#E8D9D4;
@@ -12,75 +17,138 @@
   --lavanda:#E9DDE9;
   --pessego:#F2E4D5;
   --azul:#91AFC9;
+  --azul-escuro:#718DA7;
   --ouro:#B99A61;
-  --texto:#5d6260;
+  --eucalipto:#829887;
+  --texto:#686963;
   --branco:#fff;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0;
-  font-family:Georgia,'Times New Roman',serif;
   color:var(--texto);
   background:#fff;
+  font-family:'Cormorant Garamond',Georgia,serif;
 }
 button{font:inherit}
-img{max-width:100%;display:block}
 .hidden{display:none!important}
+img{max-width:100%;display:block}
+
+/* ELEMENTOS FLORAIS */
+.floral{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  margin:22px auto;
+  color:var(--ouro);
+}
+.floral .line{
+  width:45px;height:1px;background:var(--ouro);
+}
+.floral .flower{
+  font-size:20px;color:var(--azul);
+}
+.leaf-row{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin:20px auto;
+}
+.leaf-row span{
+  display:block;
+  width:13px;height:23px;
+  border-radius:100% 0 100% 0;
+  transform:rotate(-30deg);
+}
+.leaf-row span:nth-child(1){background:var(--rosa)}
+.leaf-row span:nth-child(2){background:var(--verde)}
+.leaf-row span:nth-child(3){background:var(--lavanda)}
+.leaf-row span:nth-child(4){background:var(--pessego)}
+.leaf-row span:nth-child(5){background:var(--azul)}
+
+/* MONOGRAMA */
+.monograma{
+  width:155px;
+  height:155px;
+  margin:0 auto;
+}
+.monograma svg{width:100%;height:100%}
+.monograma .iniciais{
+  fill:var(--azul);
+  font-family:'Great Vibes',cursive;
+  font-size:49px;
+}
+.monograma .e-comercial{
+  fill:var(--ouro);
+  font-family:'Cormorant Garamond',serif;
+  font-size:27px;
+}
 
 /* ABERTURA */
 #opening{
   position:fixed;
   inset:0;
-  z-index:20;
+  z-index:100;
   background:#fff;
   overflow:hidden;
 }
-.screen{
+.open-screen{
   position:absolute;
   inset:0;
   display:flex;
-  flex-direction:column;
-  align-items:center;
   justify-content:center;
+  align-items:center;
+  flex-direction:column;
   text-align:center;
-  padding:22px;
+  padding:18px;
   background:#fff;
 }
 #envelopeScreen{cursor:pointer}
-.envelope-image{
-  width:min(92vw,620px);
-  max-height:76vh;
+.envelope-img{
+  width:min(94vw,650px);
+  max-height:78vh;
   object-fit:contain;
 }
-.tap-hint{
-  margin-top:16px;
-  color:#8a8a82;
-  font-size:14px;
+.hint{
+  color:#88877f;
+  font-size:15px;
   letter-spacing:1px;
+  margin-top:15px;
 }
+
+/* AQUARELA SEM CORAÇÃO */
 #welcomeScreen{
   background-image:
-    linear-gradient(#ffffff70,#ffffff70),
+    linear-gradient(#00000018,#00000018),
     url('IMG-20261128-WA0124(1).jpg');
   background-size:cover;
   background-position:center;
+  cursor:pointer;
 }
-.welcome-title{
-  font-size:clamp(30px,7vw,54px);
-  font-style:italic;
-  color:#748a7c;
-  margin:0 0 18px;
+.welcome-writing{
+  max-width:750px;
+  padding:20px;
+  color:#fff;
+  text-shadow:0 2px 9px #00000065;
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(39px,9vw,72px);
+  line-height:1.25;
 }
-.welcome-subtitle{
-  font-size:clamp(15px,3.5vw,21px);
-  letter-spacing:2px;
-  color:#7d817a;
+.welcome-sub{
+  color:#fff;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(15px,3vw,22px);
+  letter-spacing:3px;
+  text-shadow:0 2px 8px #000;
+  margin-top:12px;
 }
+
+/* FOTOS COM FRASES */
 #storySlides{
-  background:#fff;
-  touch-action:pan-x;
-  overflow:hidden;
+  background:#111;
+  touch-action:pan-y;
 }
 .slide-track{
   display:flex;
@@ -89,330 +157,331 @@ img{max-width:100%;display:block}
   transition:transform .45s ease;
 }
 .slide{
+  position:relative;
   flex:0 0 100%;
+  width:100%;
   height:100%;
+  overflow:hidden;
   display:flex;
-  flex-direction:column;
-  align-items:center;
   justify-content:center;
-  padding:20px;
-  gap:20px;
+  align-items:center;
+  background:#222;
 }
 .slide img{
+  position:absolute;
+  inset:0;
   width:100%;
-  height:min(65vh,650px);
-  object-fit:contain;
+  height:100%;
+  object-fit:cover;
 }
-.slide p{
-  max-width:560px;
-  font-size:clamp(17px,4vw,23px);
-  line-height:1.5;
-  font-style:italic;
-  margin:0;
-  color:#788b7d;
+.slide::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to top,
+    rgba(0,0,0,.68),
+    rgba(0,0,0,.08) 55%,
+    rgba(0,0,0,.12)
+  );
+}
+.slide-caption{
+  position:absolute;
+  z-index:2;
+  bottom:12%;
+  left:8%;
+  right:8%;
+  color:#fff;
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(30px,7vw,55px);
+  line-height:1.25;
+  text-align:center;
+  text-shadow:0 2px 9px #000,0 1px 3px #000;
 }
 .slide-dots{
   position:absolute;
-  bottom:18px;
+  z-index:4;
+  bottom:25px;
+  left:0;right:0;
   display:flex;
-  gap:8px;
+  justify-content:center;
+  gap:9px;
 }
 .slide-dots span{
-  width:7px;height:7px;border-radius:50%;
-  background:#d7d7d2;
+  width:8px;height:8px;
+  border-radius:50%;
+  background:#ffffff80;
 }
-.slide-dots span.active{background:var(--azul)}
-#inviteScreen{cursor:pointer;background:#fff}
-.invite-image{
+.slide-dots span.active{background:#fff}
+.slide-help{
+  position:absolute;
+  z-index:4;
+  top:20px;
+  color:white;
+  text-shadow:0 2px 6px #000;
+  font-size:14px;
+  letter-spacing:1px;
+}
+
+/* CONVITE */
+#inviteScreen{cursor:pointer}
+.invite-img{
   width:100%;
   height:100%;
   object-fit:contain;
 }
 
-/* MONOGRAMA */
-.monogram{
-  width:150px;
-  height:150px;
-  margin:0 auto;
-}
-.monogram svg{width:100%;height:100%;overflow:visible}
-.monogram text{
-  font-family:cursive;
-  font-style:italic;
-  text-anchor:middle;
-}
-.monogram .letters{fill:var(--azul);font-size:43px}
-.monogram .amp{fill:var(--ouro);font-size:27px}
-
 /* SITE */
-#mainSite{display:none;min-height:100vh}
+#mainSite{display:none}
 header{
   position:relative;
   text-align:center;
-  padding:42px 18px 28px;
-  background:linear-gradient(135deg,#fff,var(--rosa),#fff);
+  padding:42px 18px 35px;
   overflow:hidden;
+  background:
+    radial-gradient(ellipse at top left,#E8D9D480,transparent 55%),
+    radial-gradient(ellipse at bottom right,#DCE5D980,transparent 55%),
+    #fff;
 }
 header h1{
-  font-size:clamp(36px,8vw,58px);
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(48px,11vw,76px);
   font-weight:normal;
-  font-style:italic;
-  color:#7890a4;
-  margin:12px 0 5px;
+  color:var(--azul-escuro);
+  margin:8px 0;
 }
-header .date-line{
+header .date{
   letter-spacing:3px;
-  font-size:13px;
-  color:#8b8a83;
+  font-size:15px;
+  color:#8c8b83;
 }
-header .phrase{
-  font-size:17px;
+header .motto{
+  font-size:21px;
   font-style:italic;
-  margin:17px 0 0;
+  margin:15px 0;
 }
 .menu-button{
   position:absolute;
-  top:16px;right:18px;
-  border:0;background:#ffffffd9;
-  color:#7e8c83;
-  font-size:28px;
-  width:42px;height:42px;
+  top:15px;right:17px;
+  width:44px;height:44px;
+  border:1px solid var(--rosa);
+  background:#ffffffdf;
   border-radius:50%;
+  color:var(--eucalipto);
+  font-size:28px;
   cursor:pointer;
 }
 .menu-panel{
   display:none;
   position:absolute;
-  z-index:5;
-  top:64px;right:15px;
-  width:min(270px,85vw);
-  padding:12px;
+  z-index:10;
+  top:65px;right:14px;
+  width:min(280px,88vw);
   background:#fff;
   border:1px solid var(--rosa);
-  box-shadow:0 8px 25px #00000016;
+  box-shadow:0 8px 25px #00000018;
   text-align:left;
+  padding:10px;
 }
 .menu-panel.open{display:block}
 .menu-panel a{
   display:block;
-  padding:12px 10px;
-  color:#697b70;
+  padding:12px;
+  color:#73877a;
   text-decoration:none;
   border-bottom:1px solid #eee;
-  font-size:15px;
+  font-size:17px;
 }
 .menu-panel a:last-child{border:0}
+
 section{
-  padding:55px 20px;
+  padding:58px 20px;
   text-align:center;
   scroll-margin-top:15px;
 }
-.section-inner{max-width:850px;margin:auto}
+.inner{max-width:850px;margin:auto}
 .section-title{
-  font-size:clamp(27px,6vw,39px);
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(39px,8vw,56px);
   font-weight:normal;
-  font-style:italic;
-  color:#8199ad;
-  margin:0 0 22px;
+  color:var(--azul-escuro);
+  margin:0 0 10px;
 }
 .section-text{
-  max-width:700px;
+  max-width:720px;
   margin:0 auto;
-  font-size:17px;
-  line-height:1.8;
+  font-size:21px;
+  line-height:1.65;
 }
-.leaf-divider{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:9px;
-  margin:22px auto;
-  color:#9aab99;
-}
-.leaf-divider span{font-size:22px}
-.leaf-divider i{
-  display:block;width:48px;height:1px;background:var(--rosa)
-}
-.color-leaves{
-  display:flex;justify-content:center;gap:12px;
-  margin:22px auto 0;
-}
-.color-leaves span{
-  width:17px;height:30px;
-  border-radius:100% 0 100% 0;
-  display:block;
-  transform:rotate(-28deg);
-}
-.color-leaves span:nth-child(1){background:var(--rosa)}
-.color-leaves span:nth-child(2){background:var(--verde)}
-.color-leaves span:nth-child(3){background:var(--lavanda)}
-.color-leaves span:nth-child(4){background:var(--pessego)}
-.soft-rosa{background:linear-gradient(130deg,#fff,var(--rosa),#fff)}
-.soft-verde{background:linear-gradient(130deg,#fff,var(--verde),#fff)}
-.soft-lavanda{background:linear-gradient(130deg,#fff,var(--lavanda),#fff)}
-.soft-pessego{background:linear-gradient(130deg,#fff,var(--pessego),#fff)}
-
-/* CONTAGEM */
-.countdown{
-  display:flex;justify-content:center;gap:clamp(10px,4vw,28px);
-  flex-wrap:wrap;margin:28px auto 0;
-}
-.count-item{min-width:65px}
-.count-item strong{
-  display:block;font-size:clamp(30px,7vw,44px);
-  font-weight:normal;color:#829bb2;
-}
-.count-item span{
-  font-size:11px;letter-spacing:2px;text-transform:uppercase;
-  color:#88877f;
-}
-
-/* LOCAL */
+.pastel-rosa{background:linear-gradient(130deg,#fff,var(--rosa),#fff)}
+.pastel-verde{background:linear-gradient(130deg,#fff,var(--verde),#fff)}
+.pastel-lavanda{background:linear-gradient(130deg,#fff,var(--lavanda),#fff)}
+.pastel-pessego{background:linear-gradient(130deg,#fff,var(--pessego),#fff)}
 .info-card{
-  max-width:620px;
-  margin:20px auto 0;
-  padding:25px;
-  background:#fff;
-  border:1px solid var(--verde);
-  line-height:1.8;
+  max-width:650px;
+  margin:25px auto;
+  padding:27px 20px;
+  background:#ffffffd9;
+  border:1px solid var(--ouro);
+  line-height:1.7;
+  font-size:20px;
+}
+.info-main{
+  color:var(--azul-escuro);
+  font-size:29px;
 }
 .map-link{
   display:inline-block;
-  margin-top:15px;
-  padding:11px 20px;
+  margin-top:12px;
+  padding:10px 22px;
   color:#fff;
-  background:#91a99a;
-  border-radius:25px;
+  background:var(--eucalipto);
   text-decoration:none;
-  font-size:14px;
+  border-radius:30px;
+  font-size:17px;
 }
-
-/* TRAJE */
-.dress-card{
-  max-width:700px;
-  margin:auto;
-  padding:25px;
-  background:linear-gradient(135deg,#fff,var(--lavanda));
-  line-height:1.8;
-  font-size:16px;
+.countdown{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:22px;
+  margin:30px auto;
 }
-.dress-card strong{color:#788e9e}
-
-/* RSVP E PRESENTES */
-.note-card{
-  max-width:680px;
+.count-item{min-width:65px}
+.count-item strong{
+  display:block;
+  color:var(--azul-escuro);
+  font-size:43px;
+  font-weight:normal;
+}
+.count-item span{
+  color:#89877f;
+  letter-spacing:2px;
+  font-size:12px;
+  text-transform:uppercase;
+}
+.dress-card,.note-card{
+  max-width:720px;
   margin:20px auto;
   padding:25px;
-  background:#fff;
-  border:1px solid var(--rosa);
-  line-height:1.8;
-}
-.placeholder{
-  font-size:14px;
-  color:#8c8b84;
-  font-style:italic;
-}
-.verse{
-  max-width:650px;
-  margin:15px auto;
-  padding:23px;
+  background:#ffffffd9;
+  border:1px solid var(--ouro);
+  font-size:20px;
   line-height:1.7;
-  font-size:17px;
+}
+.dress-card strong{color:var(--azul-escuro)}
+.verse{
+  max-width:680px;
+  margin:16px auto;
+  padding:22px;
+  font-size:21px;
   font-style:italic;
-  border-radius:3px;
+  line-height:1.6;
+  background:#fff;
+  border:1px solid #ffffff;
 }
 .verse:nth-of-type(1){background:var(--rosa)}
 .verse:nth-of-type(2){background:var(--verde)}
 .verse:nth-of-type(3){background:var(--lavanda)}
 .verse:nth-of-type(4){background:var(--pessego)}
 .verse small{
-  display:block;margin-top:9px;
-  font-style:normal;letter-spacing:1px;
+  display:block;
+  margin-top:9px;
+  font-size:15px;
+  font-style:normal;
+  letter-spacing:1px;
 }
 footer{
   padding:35px 20px;
   text-align:center;
   background:linear-gradient(120deg,var(--rosa),#fff,var(--verde));
-  color:#77877c;
+  color:#74877a;
+  font-size:20px;
   font-style:italic;
 }
 @media(max-width:600px){
-  section{padding:44px 17px}
-  .slide img{height:62vh}
-  .info-card,.dress-card,.note-card{padding:20px}
+  section{padding:45px 17px}
+  .dress-card,.note-card,.info-card{padding:20px}
 }
 </style>
 </head>
+
 <body>
 
-<!-- ABERTURA DO ENVELOPE -->
 <div id="opening">
-  <div class="screen" id="envelopeScreen" onclick="showWelcome()">
-    <img class="envelope-image"
+
+  <div class="open-screen" id="envelopeScreen" onclick="showWelcome()">
+    <img class="envelope-img"
       src="file_000000004ad8820e8dbd56cef1c6148f.png"
-      alt="Envelope do casamento de Andreza e Fernando">
-    <div class="tap-hint">Toque no envelope para abrir</div>
+      alt="Envelope de Andreza e Fernando">
+    <div class="hint">Toque no envelope para abrir</div>
   </div>
 
-  <div class="screen hidden" id="welcomeScreen">
-    <div class="monogram">
-      <svg viewBox="0 0 150 150" aria-label="Monograma A e F dentro de um coração">
-        <path d="M75 132
-          C63 120 12 88 12 48
-          C12 24 42 10 62 30
-          L75 44
-          L88 30
-          C108 10 138 24 138 48
-          C138 88 87 120 75 132Z"
-          fill="none" stroke="#B99A61" stroke-width="2.2"/>
-        <text class="letters" x="58" y="79">A</text>
-        <text class="amp" x="75" y="96">&amp;</text>
-        <text class="letters" x="94" y="79">F</text>
-      </svg>
+  <!-- AQUARELA: SOMENTE ESCRITA BRANCA, SEM MONOGRAMA -->
+  <div class="open-screen hidden" id="welcomeScreen" onclick="startSlides()">
+    <div class="welcome-writing">Seja bem-vindo à nossa história!</div>
+    <div class="welcome-sub">UM AMOR, UMA PROMESSA, PARA SEMPRE</div>
+    <div class="hint" style="color:white;text-shadow:0 2px 6px #000">
+      Toque para continuar
     </div>
-    <h2 class="welcome-title">Seja bem-vindo à nossa história!</h2>
-    <p class="welcome-subtitle">UM AMOR, UMA PROMESSA, PARA SEMPRE</p>
-    <p class="tap-hint">Deslize para continuar</p>
   </div>
 
-  <div class="screen hidden" id="storySlides">
+  <!-- SEQUÊNCIA DE FOTOS -->
+  <div class="open-screen hidden" id="storySlides">
+    <div class="slide-help">Deslize para o lado</div>
     <div class="slide-track" id="slideTrack">
+
       <div class="slide">
         <img src="IMG-20261128-WA0136.jpg" alt="Andreza e Fernando">
-        <p>Deus escreveu nossos caminhos antes mesmo de nos encontrarmos.</p>
+        <div class="slide-caption">
+          Deus escreveu nossos caminhos antes mesmo de nos encontrarmos.
+        </div>
       </div>
+
       <div class="slide">
-        <img src="IMG-20261128-WA0137.jpg" alt="Um momento do casal">
-        <p>O amor floresceu e transformou nossos dias.</p>
+        <img src="IMG-20261128-WA0137.jpg" alt="Andreza e Fernando">
+        <div class="slide-caption">
+          O amor floresceu e transformou nossos dias.
+        </div>
       </div>
+
       <div class="slide">
-        <img src="IMG-20261128-WA0139.jpg" alt="Uma lembrança do casal">
-        <p>Escolhemos caminhar juntos, com fé e amor.</p>
+        <img src="IMG-20261128-WA0139.jpg" alt="Andreza e Fernando">
+        <div class="slide-caption">
+          Escolhemos caminhar juntos, com fé e amor.
+        </div>
       </div>
+
       <div class="slide">
-        <img src="foto-andreza-fernando.jpg" alt="Andreza e Fernando juntos">
-        <p>E agora, queremos viver para sempre essa promessa.</p>
+        <img src="foto-andreza-fernando.jpg" alt="Andreza e Fernando">
+        <div class="slide-caption">
+          E agora, queremos viver para sempre essa promessa.
+        </div>
       </div>
+
     </div>
     <div class="slide-dots" id="slideDots">
-      <span class="active"></span><span></span><span></span><span></span>
-    </div>
-    <div class="tap-hint" style="position:absolute;bottom:38px">
-      Deslize para o lado
+      <span class="active"></span>
+      <span></span>
+      <span></span>
+      <span></span>
     </div>
   </div>
 
-  <div class="screen hidden" id="inviteScreen" onclick="enterSite()">
-    <img class="invite-image"
+  <!-- CONVITE: IMAGEM INTEIRA CLICÁVEL -->
+  <div class="open-screen hidden" id="inviteScreen" onclick="enterSite()">
+    <img class="invite-img"
       src="IMG-20261128-WA0147.jpg"
       alt="Convite de casamento de Andreza e Fernando">
   </div>
+
 </div>
 
-<!-- SITE PRINCIPAL -->
 <div id="mainSite">
+
 <header>
   <button class="menu-button" onclick="toggleMenu()" aria-label="Abrir menu">⋮</button>
+
   <nav class="menu-panel" id="menuPanel">
     <a href="#historia" onclick="closeMenu()">Nossa história</a>
     <a href="#data" onclick="closeMenu()">Data e horário</a>
@@ -423,56 +492,57 @@ footer{
     <a href="#versiculos" onclick="closeMenu()">Versículos e mensagens</a>
   </nav>
 
-  <div class="monogram">
-    <svg viewBox="0 0 150 150" aria-label="Monograma A e F dentro de um coração">
-      <path d="M75 132
-        C63 120 12 88 12 48
-        C12 24 42 10 62 30
-        L75 44
-        L88 30
-        C108 10 138 24 138 48
-        C138 88 87 120 75 132Z"
-        fill="none" stroke="#B99A61" stroke-width="2.2"/>
-      <text class="letters" x="58" y="79">A</text>
-      <text class="amp" x="75" y="96">&amp;</text>
-      <text class="letters" x="94" y="79">F</text>
+  <div class="monograma">
+    <svg viewBox="0 0 160 160" aria-label="Monograma Andreza e Fernando">
+      <path d="M80 143
+        C65 129 13 94 13 51
+        C13 23 47 10 69 35
+        L80 47 L91 35
+        C113 10 147 23 147 51
+        C147 94 95 129 80 143Z"
+        fill="none" stroke="#B99A61" stroke-width="2"/>
+      <text class="iniciais" x="62" y="86">A</text>
+      <text class="e-comercial" x="80" y="105" text-anchor="middle">&amp;</text>
+      <text class="iniciais" x="100" y="86">F</text>
     </svg>
   </div>
+
   <h1>Andreza &amp; Fernando</h1>
-  <div class="date-line">19 DE JUNHO DE 2027 · 15 HORAS</div>
-  <p class="phrase">Um amor, uma promessa, para sempre</p>
-  <div class="color-leaves"><span></span><span></span><span></span><span></span></div>
+  <div class="date">19 DE JUNHO DE 2027 · 15 HORAS</div>
+  <p class="motto">Um amor, uma promessa, para sempre</p>
+  <div class="floral"><span class="line"></span><span class="flower">❀</span><span class="line"></span></div>
+  <div class="leaf-row"><span></span><span></span><span></span><span></span><span></span></div>
 </header>
 
-<section id="historia" class="soft-rosa">
-  <div class="section-inner">
+<section id="historia" class="pastel-rosa">
+  <div class="inner">
     <h2 class="section-title">Nossa história</h2>
-    <div class="leaf-divider"><i></i><span>❧</span><i></i></div>
+    <div class="floral"><span class="line"></span><span class="flower">❀</span><span class="line"></span></div>
     <p class="section-text">
-      Existem encontros que são presentes de Deus. Antes mesmo de nossos
-      caminhos se cruzarem, Ele já conhecia cada passo dessa história.
-      Aos poucos, o carinho floresceu, o amor criou raízes e descobrimos
-      que caminhar juntos torna a vida ainda mais bonita.
+      Existem encontros que são presentes de Deus. Antes mesmo de
+      nossos caminhos se cruzarem, Ele já conhecia cada passo dessa
+      história. Aos poucos, o carinho floresceu, o amor criou raízes
+      e descobrimos que caminhar juntos torna a vida ainda mais bonita.
       <br><br>
       Hoje, com o coração cheio de gratidão e fé, queremos celebrar
       essa união ao lado das pessoas que fazem parte da nossa história.
       Que Deus seja sempre o alicerce do nosso amor.
     </p>
-    <div class="color-leaves"><span></span><span></span><span></span><span></span></div>
+    <div class="leaf-row"><span></span><span></span><span></span><span></span><span></span></div>
   </div>
 </section>
 
 <section id="data">
-  <div class="section-inner">
+  <div class="inner">
     <h2 class="section-title">Um dia para guardar para sempre</h2>
-    <div class="leaf-divider"><i></i><span>❧</span><i></i></div>
+    <div class="floral"><span class="line"></span><span class="flower">❀</span><span class="line"></span></div>
     <p class="section-text">
-      Com a bênção de Deus, esperamos você para celebrar o início
-      de uma nova etapa da nossa história.
+      Com a bênção de Deus, esperamos você para celebrar
+      o início de uma nova etapa da nossa história.
     </p>
     <div class="info-card">
-      <div style="font-size:27px;color:#91aFC9">19 de junho de 2027</div>
-      <div style="font-size:20px;margin-top:8px">Sábado · às 15h</div>
+      <div class="info-main">19 de junho de 2027</div>
+      <div>Sábado · às 15h</div>
       <p>Chegue com carinho e tranquilidade para compartilhar esse momento conosco.</p>
     </div>
     <div class="countdown">
@@ -484,30 +554,30 @@ footer{
   </div>
 </section>
 
-<section id="local" class="soft-verde">
-  <div class="section-inner">
+<section id="local" class="pastel-verde">
+  <div class="inner">
     <h2 class="section-title">Onde vamos celebrar</h2>
-    <div class="leaf-divider"><i></i><span>❧</span><i></i></div>
+    <div class="floral"><span class="line"></span><span class="flower">❀</span><span class="line"></span></div>
     <div class="info-card">
-      <div style="font-size:25px;color:#819b88">Sítio Ágape</div>
+      <div class="info-main">Sítio Ágape</div>
       <p>Santa Isabel – SP</p>
       <p>Será uma alegria ter você conosco nesse lugar especial.</p>
       <a class="map-link"
-        href="https://www.google.com/maps/search/?api=1&query=S%C3%ADtio+%C3%81gape+Santa+Isabel+SP"
+        href="https://www.google.com/maps/search/?api=1&query=Sitio+Agape+Santa+Isabel+SP"
         target="_blank" rel="noopener">Ver localização no mapa</a>
     </div>
   </div>
 </section>
 
-<section id="traje" class="soft-lavanda">
-  <div class="section-inner">
+<section id="traje" class="pastel-lavanda">
+  <div class="inner">
     <h2 class="section-title">Traje dos convidados</h2>
-    <div class="leaf-divider"><i></i><span>❧</span><i></i></div>
+    <div class="floral"><span class="line"></span><span class="flower">❀</span><span class="line"></span></div>
     <div class="dress-card">
       <p><strong>Esporte Fino</strong> (elegante e arrumado, sem exigir traje de gala)
       ou <strong>Social</strong> (mais formal, com vestidos, ternos ou conjuntos elegantes).</p>
-      <p>Pedimos, com carinho, que evitem roupas brancas, off-white, marfim
-      e tons muito próximos do branco, reservados para a noiva.</p>
+      <p>Pedimos, com carinho, que evitem roupas brancas, off-white,
+      marfim e tons muito próximos do branco, reservados para a noiva.</p>
       <p>Queremos ver nossas convidadas lindas de salto ou sandálias!
       Como nosso casamento será em um sítio, recomendamos optar por
       saltos grossos, plataformas ou sandálias confortáveis. E não se
@@ -517,61 +587,64 @@ footer{
   </div>
 </section>
 
-<section id="confirmacao" class="soft-pessego">
-  <div class="section-inner">
+<section id="confirmacao" class="pastel-pessego">
+  <div class="inner">
     <h2 class="section-title">Confirmação de presença</h2>
-    <div class="leaf-divider"><i></i><span>❧</span><i></i></div>
+    <div class="floral"><span class="line"></span><span class="flower">❀</span><span class="line"></span></div>
     <div class="note-card">
       <p class="section-text">
         Sua presença é muito importante para nós!
-        Em breve, disponibilizaremos por aqui as informações
-        para confirmar sua presença.
+        Em breve, disponibilizaremos as informações para
+        confirmar sua presença.
       </p>
-      <p class="placeholder">
-        A confirmação ainda precisa ser conectada a um serviço
-        de recebimento de respostas.
-      </p>
+      <p>As respostas precisarão ser conectadas a um serviço externo
+      para serem recebidas e armazenadas.</p>
     </div>
   </div>
 </section>
 
 <section id="presentes">
-  <div class="section-inner">
+  <div class="inner">
     <h2 class="section-title">Lista de presentes</h2>
-    <div class="leaf-divider"><i></i><span>❧</span><i></i></div>
+    <div class="floral"><span class="line"></span><span class="flower">❀</span><span class="line"></span></div>
     <div class="note-card">
       <p class="section-text">
         O maior presente será celebrar esse dia ao lado de vocês.
         Para quem desejar nos presentear, em breve compartilharemos
         as informações da nossa lista de presentes.
       </p>
-      <p class="placeholder">As informações de presentes e Pix serão acrescentadas aqui.</p>
+      <p>As informações da lista e do Pix serão acrescentadas aqui.</p>
     </div>
   </div>
 </section>
 
-<section id="versiculos" class="soft-verde">
-  <div class="section-inner">
+<section id="versiculos" class="pastel-verde">
+  <div class="inner">
     <h2 class="section-title">Versículos e mensagens</h2>
-    <div class="leaf-divider"><i></i><span>❧</span><i></i></div>
+    <div class="floral"><span class="line"></span><span class="flower">❀</span><span class="line"></span></div>
+
     <div class="verse">
       “O amor é paciente, o amor é bondoso.”
       <small>1 Coríntios 13:4</small>
     </div>
+
     <div class="verse">
       “Assim, eles já não são dois, mas sim uma só carne.
       Portanto, o que Deus uniu, ninguém separe.”
       <small>Mateus 19:6</small>
     </div>
+
     <div class="verse">
       “Acima de tudo, porém, revistam-se do amor,
       que é o elo perfeito.”
       <small>Colossenses 3:14</small>
     </div>
+
     <div class="verse">
       “Melhor é serem dois do que um.”
       <small>Eclesiastes 4:9</small>
     </div>
+
     <p class="section-text" style="margin-top:30px;font-style:italic">
       Se for pra viver, que viva em harmonia.
       Se for pra amar, que ame todo dia.
@@ -581,46 +654,55 @@ footer{
 </section>
 
 <footer>
-  <div class="monogram">
-    <svg viewBox="0 0 150 150" aria-label="Monograma A e F dentro de um coração">
-      <path d="M75 132
-        C63 120 12 88 12 48
-        C12 24 42 10 62 30
-        L75 44
-        L88 30
-        C108 10 138 24 138 48
-        C138 88 87 120 75 132Z"
-        fill="none" stroke="#B99A61" stroke-width="2.2"/>
-      <text class="letters" x="58" y="79">A</text>
-      <text class="amp" x="75" y="96">&amp;</text>
-      <text class="letters" x="94" y="79">F</text>
+  <div class="monograma">
+    <svg viewBox="0 0 160 160" aria-label="Monograma Andreza e Fernando">
+      <path d="M80 143
+        C65 129 13 94 13 51
+        C13 23 47 10 69 35
+        L80 47 L91 35
+        C113 10 147 23 147 51
+        C147 94 95 129 80 143Z"
+        fill="none" stroke="#B99A61" stroke-width="2"/>
+      <text class="iniciais" x="62" y="86">A</text>
+      <text class="e-comercial" x="80" y="105" text-anchor="middle">&amp;</text>
+      <text class="iniciais" x="100" y="86">F</text>
     </svg>
   </div>
   <p>Andreza &amp; Fernando</p>
   <p>Um amor, uma promessa, para sempre.</p>
   <p>19 · 06 · 2027</p>
 </footer>
+
 </div>
 
 <script>
-/* PASSAGEM DO ENVELOPE PARA A MENSAGEM */
+/* ENVELOPE -> AQUARELA */
 function showWelcome(){
   document.getElementById('envelopeScreen').classList.add('hidden');
   document.getElementById('welcomeScreen').classList.remove('hidden');
 }
 
-/* CARROSSEL DE FOTOS */
+/* AQUARELA -> FOTOS */
+function startSlides(){
+  document.getElementById('welcomeScreen').classList.add('hidden');
+  document.getElementById('storySlides').classList.remove('hidden');
+}
+
+/* CARROSSEL */
 let currentSlide=0;
+const totalSlides=4;
 const track=document.getElementById('slideTrack');
 const dots=[...document.querySelectorAll('#slideDots span')];
-const totalSlides=4;
+const story=document.getElementById('storySlides');
 let startX=0;
 let startY=0;
-let moved=false;
+let horizontalMove=false;
 
 function updateSlides(){
   track.style.transform='translateX(-'+(currentSlide*100)+'%)';
-  dots.forEach((dot,index)=>dot.classList.toggle('active',index===currentSlide));
+  dots.forEach((dot,index)=>{
+    dot.classList.toggle('active',index===currentSlide);
+  });
 }
 
 function nextSlide(){
@@ -632,6 +714,7 @@ function nextSlide(){
     document.getElementById('inviteScreen').classList.remove('hidden');
   }
 }
+
 function previousSlide(){
   if(currentSlide>0){
     currentSlide--;
@@ -639,38 +722,38 @@ function previousSlide(){
   }
 }
 
-const slides=document.getElementById('storySlides');
-slides.addEventListener('touchstart',function(e){
+story.addEventListener('touchstart',function(e){
   startX=e.touches[0].clientX;
   startY=e.touches[0].clientY;
-  moved=false;
+  horizontalMove=false;
 },{passive:true});
 
-slides.addEventListener('touchmove',function(e){
+story.addEventListener('touchmove',function(e){
   const dx=e.touches[0].clientX-startX;
   const dy=e.touches[0].clientY-startY;
-  if(Math.abs(dx)>Math.abs(dy) && Math.abs(dx)>10){
-    moved=true;
+  if(Math.abs(dx)>Math.abs(dy) && Math.abs(dx)>8){
+    horizontalMove=true;
     e.preventDefault();
   }
 },{passive:false});
 
-slides.addEventListener('touchend',function(e){
-  if(!moved)return;
-  const endX=e.changedTouches[0].clientX;
-  const difference=endX-startX;
-  if(difference<-40)nextSlide();
-  if(difference>40)previousSlide();
+story.addEventListener('touchend',function(e){
+  if(!horizontalMove)return;
+  const dx=e.changedTouches[0].clientX-startX;
+  if(dx<-40)nextSlide();
+  if(dx>40)previousSlide();
 });
 
-slides.addEventListener('mousedown',e=>{startX=e.clientX});
-slides.addEventListener('mouseup',e=>{
-  const difference=e.clientX-startX;
-  if(difference<-40)nextSlide();
-  if(difference>40)previousSlide();
+story.addEventListener('mousedown',function(e){
+  startX=e.clientX;
+});
+story.addEventListener('mouseup',function(e){
+  const dx=e.clientX-startX;
+  if(dx<-40)nextSlide();
+  if(dx>40)previousSlide();
 });
 
-/* ENTRADA NO SITE AO TOCAR NO CONVITE */
+/* CONVITE -> SITE */
 function enterSite(){
   document.getElementById('opening').style.display='none';
   document.getElementById('mainSite').style.display='block';
@@ -686,17 +769,15 @@ function closeMenu(){
   document.getElementById('menuPanel').classList.remove('open');
 }
 
-/* CONTAGEM REGRESSIVA PARA 19/06/2027 ÀS 15H */
+/* CONTAGEM REGRESSIVA */
 function updateCountdown(){
-  const weddingDate=new Date('2027-06-19T15:00:00-03:00').getTime();
-  const now=Date.now();
-  let distance=weddingDate-now;
-  if(distance<0)distance=0;
+  const target=new Date('2027-06-19T15:00:00-03:00').getTime();
+  let distance=Math.max(0,target-Date.now());
 
-  const days=Math.floor(distance/(1000*60*60*24));
-  const hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
-  const minutes=Math.floor((distance%(1000*60*60))/(1000*60));
-  const seconds=Math.floor((distance%(1000*60))/1000);
+  const days=Math.floor(distance/86400000);
+  const hours=Math.floor((distance%86400000)/3600000);
+  const minutes=Math.floor((distance%3600000)/60000);
+  const seconds=Math.floor((distance%60000)/1000);
 
   document.getElementById('days').textContent=days;
   document.getElementById('hours').textContent=String(hours).padStart(2,'0');
@@ -706,5 +787,6 @@ function updateCountdown(){
 updateCountdown();
 setInterval(updateCountdown,1000);
 </script>
+
 </body>
 </html>
