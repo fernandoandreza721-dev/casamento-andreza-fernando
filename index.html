@@ -4,13 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f7f3eb">
-
 <title>Andreza & Fernando | Nosso Casamento</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
@@ -23,8 +20,7 @@ body {
   color: #526b7d;
 }
 
-/* ENVELOPE DE ABERTURA */
-
+/* ENVELOPE */
 #entrada {
   position: fixed;
   inset: 0;
@@ -49,54 +45,13 @@ body {
   cursor: pointer;
 }
 
-/* CONTEÚDO DO SITE */
-
+/* SITE */
 #conteudo {
   display: none;
   width: 100%;
 }
 
-/* BOAS-VINDAS COM AQUARELA */
-
-.boas-vindas {
-  min-height: 100vh;
-  min-height: 100svh;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 35px 25px;
-  background:
-    linear-gradient(
-      rgba(35, 49, 57, 0.22),
-      rgba(35, 49, 57, 0.22)
-    ),
-    url("IMG-20261128-WA0124(1).jpg") center center / cover no-repeat;
-}
-
-.boas-vindas-conteudo {
-  max-width: 650px;
-  padding: 28px 22px;
-  color: #fffdf8;
-  text-shadow: 0 2px 12px rgba(0,0,0,0.55);
-}
-
-.boas-vindas h1 {
-  font-size: clamp(36px, 8vw, 58px);
-  font-weight: normal;
-  line-height: 1.2;
-  margin: 0 0 22px;
-}
-
-.boas-vindas p {
-  font-size: 18px;
-  font-style: italic;
-  line-height: 1.7;
-}
-
-/* GALERIA EM TELA CHEIA */
-
+/* GALERIA HORIZONTAL */
 .galeria {
   display: flex;
   width: 100%;
@@ -120,14 +75,69 @@ body {
   min-height: 500px;
   scroll-snap-align: start;
   position: relative;
+  overflow: hidden;
   background: #e9e4da;
 }
 
-.foto-slide img {
+.foto-slide > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* PRIMEIRO QUADRO: AQUARELA */
+.boas-vindas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 22px;
+  background:
+    linear-gradient(
+      rgba(35, 49, 57, 0.22),
+      rgba(35, 49, 57, 0.22)
+    ),
+    url("IMG-20261128-WA0124(1).jpg")
+    center center / cover no-repeat;
+}
+
+.boas-vindas-conteudo {
+  max-width: 650px;
+  padding: 28px 22px;
+  color: #fffdf8;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.55);
+}
+
+.boas-vindas h1 {
+  font-size: clamp(36px, 8vw, 58px);
+  font-weight: normal;
+  line-height: 1.2;
+  margin: 0 0 22px;
+}
+
+.boas-vindas p {
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+/* BOTÃO NA ÚLTIMA FOTO */
+.entrar-site {
+  position: absolute;
+  left: 50%;
+  bottom: 35px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  padding: 15px 23px;
+  background: rgba(247, 243, 235, 0.94);
+  color: #526b7d;
+  border: 1px solid #b99d69;
+  text-decoration: none;
+  text-align: center;
+  font-size: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.18);
 }
 
 .indicacao-fotos {
@@ -140,7 +150,6 @@ body {
 }
 
 /* MENU */
-
 nav {
   position: sticky;
   top: 0;
@@ -160,7 +169,6 @@ nav a {
 }
 
 /* SEÇÕES */
-
 section {
   max-width: 850px;
   margin: auto;
@@ -197,7 +205,6 @@ section h2 {
 }
 
 /* BOTÕES E RODAPÉ */
-
 .botao {
   display: inline-block;
   padding: 13px 25px;
@@ -222,20 +229,10 @@ footer h2 {
   font-weight: normal;
 }
 
-/* CELULAR */
-
 @media (max-width: 480px) {
   nav a {
     font-size: 12px;
     margin: 5px;
-  }
-
-  .boas-vindas {
-    background-position: center center;
-  }
-
-  .foto-slide {
-    min-height: 100svh;
   }
 }
 </style>
@@ -244,7 +241,6 @@ footer h2 {
 <body>
 
 <!-- ENVELOPE -->
-
 <div id="entrada">
   <img
     src="file_000000004ad8820e8dbd56cef1c6148f.png"
@@ -258,46 +254,52 @@ footer h2 {
 </div>
 
 <!-- SITE -->
-
 <main id="conteudo">
 
-  <!-- BOAS-VINDAS -->
-
-  <div class="boas-vindas">
-    <div class="boas-vindas-conteudo">
-      <h1>Seja bem-vindo à nossa história!</h1>
-      <div class="detalhe"></div>
-      <p>Um amor, uma promessa, para sempre.</p>
-      <p>Andreza & Fernando</p>
-    </div>
-  </div>
-
-  <!-- GALERIA -->
-
+  <!-- AQUARELA E FOTOS NA MESMA SEQUÊNCIA -->
   <div class="galeria" id="galeria">
 
+    <!-- PRIMEIRO QUADRO: AQUARELA -->
+    <div class="foto-slide boas-vindas">
+      <div class="boas-vindas-conteudo">
+        <h1>Seja bem-vindo à nossa história!</h1>
+        <div class="detalhe"></div>
+        <p>Um amor, uma promessa, para sempre.</p>
+        <p>Andreza & Fernando</p>
+        <p>Deslize para o lado</p>
+      </div>
+    </div>
+
+    <!-- FOTO 1 -->
     <div class="foto-slide">
       <img
         src="IMG-20261128-WA0136.jpg"
         alt="Momento especial de Andreza e Fernando">
     </div>
 
+    <!-- FOTO 2 -->
     <div class="foto-slide">
       <img
         src="IMG-20261128-WA0137.jpg"
         alt="Foto de Andreza e Fernando">
     </div>
 
+    <!-- FOTO 3 -->
     <div class="foto-slide">
       <img
         src="IMG-20261128-WA0139.jpg"
         alt="Recordação do casal">
     </div>
 
+    <!-- FOTO 4 E BOTÃO PARA ENTRAR NO SITE -->
     <div class="foto-slide">
       <img
         src="foto-andreza-fernando.jpg"
         alt="Andreza e Fernando">
+
+      <a class="entrar-site" href="#menu-site">
+        Clique aqui para entrar no site
+      </a>
     </div>
 
   </div>
@@ -307,8 +309,7 @@ footer h2 {
   </div>
 
   <!-- MENU -->
-
-  <nav>
+  <nav id="menu-site">
     <a href="#historia">Nossa história</a>
     <a href="#cerimonia">O casamento</a>
     <a href="#traje">Traje</a>
@@ -319,11 +320,9 @@ footer h2 {
   </nav>
 
   <!-- NOSSA HISTÓRIA -->
-
   <section id="historia">
     <h2>Nossa história</h2>
     <div class="detalhe"></div>
-
     <div class="caixa">
       Existem encontros que não acontecem por acaso.
       Deus, em Sua infinita bondade, conduz caminhos,
@@ -343,11 +342,9 @@ footer h2 {
   </section>
 
   <!-- CERIMÔNIA -->
-
   <section id="cerimonia">
     <h2>O grande dia</h2>
     <div class="detalhe"></div>
-
     <div class="caixa">
       <h3>Andreza & Fernando</h3>
       <p>19 de junho de 2027</p>
@@ -361,19 +358,15 @@ footer h2 {
   </section>
 
   <!-- TRAJE -->
-
   <section id="traje">
     <h2>Traje dos convidados</h2>
     <div class="detalhe"></div>
-
     <div class="caixa">
       <h3>Esporte Fino ou Social</h3>
-
       <p>
         Pedimos, com carinho, que evitem roupas brancas
         ou em tons muito próximos ao branco.
       </p>
-
       <p>
         Algumas cores serão reservadas para pessoas
         especiais da cerimônia.
@@ -382,16 +375,13 @@ footer h2 {
   </section>
 
   <!-- CONFIRMAÇÃO -->
-
   <section id="confirmacao">
     <h2>Confirme sua presença</h2>
     <div class="detalhe"></div>
-
     <div class="caixa">
       <p>
         Sua presença é muito importante para nós!
       </p>
-
       <p>
         Em breve disponibilizaremos o formulário
         seguro para confirmação.
@@ -400,24 +390,20 @@ footer h2 {
   </section>
 
   <!-- PRESENTES -->
-
   <section id="presentes">
     <h2>Lista de presentes</h2>
     <div class="detalhe"></div>
-
     <div class="caixa">
       <p>
         O maior presente será ter você conosco.
         Também estamos preparando uma lista de
         contribuições para quem desejar nos presentear.
       </p>
-
       <p>Em breve, mais informações.</p>
     </div>
   </section>
 
   <!-- VERSÍCULOS -->
-
   <section id="versiculos">
     <h2>Palavras para nossa união</h2>
     <div class="detalhe"></div>
@@ -446,11 +432,9 @@ footer h2 {
   </section>
 
   <!-- LOCALIZAÇÃO -->
-
   <section id="local">
     <h2>Como chegar</h2>
     <div class="detalhe"></div>
-
     <div class="caixa">
       <p>Sítio Ágape</p>
       <p>Santa Isabel – SP</p>
