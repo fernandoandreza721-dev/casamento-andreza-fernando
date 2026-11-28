@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f7f3eb">
+
 <title>Andreza & Fernando | Nosso Casamento</title>
 
 <style>
@@ -20,15 +21,15 @@ body {
   font-family: Georgia, "Times New Roman", serif;
   background: #f7f3eb;
   color: #526b7d;
-  text-align: center;
 }
+
+/* ENVELOPE DE ABERTURA */
 
 #entrada {
   position: fixed;
   inset: 0;
-  z-index: 20;
+  z-index: 100;
   background: #f5f0e7;
-  cursor: pointer;
 }
 
 #entrada img {
@@ -43,285 +44,135 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  border: 0;
+  border: none;
   background: transparent;
   cursor: pointer;
 }
 
+/* CONTEÚDO DO SITE */
+
 #conteudo {
   display: none;
-  padding-bottom: 30px;
+  width: 100%;
 }
 
-header {
-  padding: 65px 20px 50px;
-  background: #e7edf0;
-}
+/* BOAS-VINDAS COM AQUARELA */
 
-h1 {
-  color: #607d91;
-  font-size: clamp(36px, 8vw, 55px);
-  font-weight: normal;
-  margin: 15px 0;
-}
-
-h2 {
-  color: #607d91;
-  font-size: 28px;
-  font-weight: normal;
-}
-
-h3 {
-  color: #607d91;
-  font-weight: normal;
-}
-
-.frase {
-  font-size: 18px;
-  font-style: italic;
-}
-
-.detalhe {
-  width: 65px;
-  height: 1px;
-  background: #b99d69;
-  margin: 22px auto;
-}
-
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  padding: 14px 8px;
-  background: #f0ece4;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-}
-
-nav a {
-  display: inline-block;
-  margin: 6px 8px;
-  color: #526b7d;
-  text-decoration: none;
-  font-size: 13px;
-}
-
-section {
-  max-width: 850px;
-  margin: auto;
-  padding: 45px 20px;
-  scroll-margin-top: 75px;
-}
-
-.caixa {
-  max-width: 600px;
-  margin: 18px auto;
-  padding: 25px;
-  background: #fffdf8;
-  line-height: 1.9;
-}
-
-.galeria {
-  display: flex;
-  gap: 15px;
-  overflow-x: auto;
-  padding: 15px 5px 25px;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-}
-
-.foto-galeria {
-  flex: 0 0 82%;
-  min-height: 260px;
-  background: #e7e3db;
-  border: 8px solid #fffdf8;
-  box-shadow: 0 3px 12px rgba(70,80,85,0.10);
+.boas-vindas {
+  min-height: 100vh;
+  min-height: 100svh;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #7d8990;
+  text-align: center;
+  padding: 35px 25px;
+  background:
+    linear-gradient(
+      rgba(35, 49, 57, 0.22),
+      rgba(35, 49, 57, 0.22)
+    ),
+    url("IMG-20261128-WA0124(1).jpg") center center / cover no-repeat;
+}
+
+.boas-vindas-conteudo {
+  max-width: 650px;
+  padding: 28px 22px;
+  color: #fffdf8;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.55);
+}
+
+.boas-vindas h1 {
+  font-size: clamp(36px, 8vw, 58px);
+  font-weight: normal;
+  line-height: 1.2;
+  margin: 0 0 22px;
+}
+
+.boas-vindas p {
+  font-size: 18px;
   font-style: italic;
-  scroll-snap-align: center;
+  line-height: 1.7;
 }
 
-.legenda-galeria {
-  font-size: 13px;
-  font-style: italic;
-  color: #7d8990;
-}
+/* GALERIA EM TELA CHEIA */
 
-.botao {
-  display: inline-block;
-  padding: 13px 25px;
-  margin-top: 12px;
-  background: #8da8b9;
-  color: white;
-  text-decoration: none;
-  border: none;
-  font-family: inherit;
-  font-size: 16px;
-}
-
-footer {
-  padding: 35px 15px;
-  background: #e7edf0;
-  font-style: italic;
-}
-
-@media (max-width: 480px) {
-  nav a {
-    margin: 5px;
-    font-size: 12px;
-  }
-
-  .foto-galeria {
-    flex-basis: 88%;
-    min-height: 230px;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<div id="entrada" onclick="abrirConvite()">
-  <img
-    src="file_000000004ad8820e8dbd56cef1c6148f.png"
-    alt="Envelope do casamento Andreza e Fernando">
-  <button id="abrir" aria-label="Abrir convite"></button>
-</div>
-
-<main id="conteudo">
-
-<header>
-  <p>Com a bênção de Deus</p>
-  <h1>Andreza & Fernando</h1>
-  <div class="detalhe"></div>
-  <p class="frase">Um amor, uma promessa, para sempre.</p>
-  <p>19 de junho de 2027</p>
-</header>
-
-<nav>
-  <a href="#historia">Nossa história</a>
-  <a href="#fotos">Fotos</a>
-  <a href="#cerimonia">O casamento</a>
-  <a href="#traje">Traje</a>
-  <a href="#confirmacao">RSVP</a>
-  <a href="#presentes">Presentes</a>
-  <a href="#versiculos">Mensagens</a>
-  <a href="#local">Localização</a>
-</nav>
-
-<section id="historia">
-  <h2>Seja bem-vindo à nossa história!</h2>
-  <div class="detalhe"></div>
-
-  <div class="caixa">
-    Existem encontros que não acontecem por acaso.
-    Deus, em Sua infinita bondade, conduz caminhos,
-    aproxima corações e transforma sonhos em promessas.
-
-    <p>
-      Nossa história é construída sobre o amor, a fé,
-      o respeito e a certeza de que, quando Deus está
-      à frente, cada passo tem um propósito.
-    </p>
-
-    <p>
-      Com alegria, queremos celebrar esse novo capítulo
-      ao lado das pessoas que amamos.
-    </p>
-  </div>
-</section>
-
-<section id="fotos">
-  <h2>Nossos momentos</h2>
-  <div class="detalhe"></div>
-  <p>Um pouquinho da nossa história em imagens.</p>
-
-  <div class="galeria">
-    <div class="foto-galeria">Nossa foto 1</div>
-
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7f3eb">
-<title>Andreza & Fernando | Nosso Casamento</title>
-
-<style>
-* {
-  box-sizing: border-box;
-}
-
-html {
+.galeria {
+  display: flex;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
 
-body {
-  margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  background: #f7f3eb;
-  color: #526b7d;
-  text-align: center;
+.galeria::-webkit-scrollbar {
+  display: none;
 }
 
-#entrada {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  background: #f5f0e7;
-  cursor: pointer;
+.foto-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 500px;
+  scroll-snap-align: start;
+  position: relative;
+  background: #e9e4da;
 }
 
-#entrada img {
+.foto-slide img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-#abrir {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-#conteudo {
-  display: none;
-  padding-bottom: 30px;
-}
-
-header {
-  padding: 65px 20px 50px;
-  background: #e7edf0;
-}
-
-h1 {
-  color: #607d91;
-  font-size: clamp(36px, 8vw, 55px);
-  font-weight: normal;
-  margin: 15px 0;
-}
-
-h2 {
-  color: #607d91;
-  font-size: 28px;
-  font-weight: normal;
-}
-
-h3 {
-  color: #607d91;
-  font-weight: normal;
-}
-
-.frase {
-  font-size: 18px;
+.indicacao-fotos {
+  text-align: center;
+  padding: 18px 10px;
+  background: #f7f3eb;
+  color: #7b8e9a;
+  font-size: 13px;
   font-style: italic;
+}
+
+/* MENU */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #f0ece4;
+  padding: 14px 8px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+nav a {
+  display: inline-block;
+  color: #526b7d;
+  text-decoration: none;
+  font-size: 13px;
+  margin: 6px 8px;
+}
+
+/* SEÇÕES */
+
+section {
+  max-width: 850px;
+  margin: auto;
+  padding: 55px 22px;
+  text-align: center;
+  scroll-margin-top: 75px;
+}
+
+section h2 {
+  font-size: 29px;
+  font-weight: normal;
+  color: #607d91;
 }
 
 .detalhe {
@@ -331,66 +182,21 @@ h3 {
   margin: 22px auto;
 }
 
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  padding: 14px 8px;
-  background: #f0ece4;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-}
-
-nav a {
-  display: inline-block;
-  margin: 6px 8px;
-  color: #526b7d;
-  text-decoration: none;
-  font-size: 13px;
-}
-
-section {
-  max-width: 850px;
-  margin: auto;
-  padding: 45px 20px;
-  scroll-margin-top: 75px;
-}
-
 .caixa {
-  max-width: 600px;
-  margin: 18px auto;
-  padding: 25px;
+  max-width: 620px;
+  margin: 20px auto;
+  padding: 26px;
   background: #fffdf8;
   line-height: 1.9;
+  color: #526b7d;
 }
 
-.galeria {
-  display: flex;
-  gap: 15px;
-  overflow-x: auto;
-  padding: 15px 5px 25px;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
+.caixa h3 {
+  font-weight: normal;
+  color: #607d91;
 }
 
-.foto-galeria {
-  flex: 0 0 82%;
-  min-height: 260px;
-  background: #e7e3db;
-  border: 8px solid #fffdf8;
-  box-shadow: 0 3px 12px rgba(70,80,85,0.10);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #7d8990;
-  font-style: italic;
-  scroll-snap-align: center;
-}
-
-.legenda-galeria {
-  font-size: 13px;
-  font-style: italic;
-  color: #7d8990;
-}
+/* BOTÕES E RODAPÉ */
 
 .botao {
   display: inline-block;
@@ -405,20 +211,31 @@ section {
 }
 
 footer {
-  padding: 35px 15px;
+  padding: 40px 15px;
+  text-align: center;
   background: #e7edf0;
+  color: #526b7d;
   font-style: italic;
 }
 
+footer h2 {
+  font-weight: normal;
+}
+
+/* CELULAR */
+
 @media (max-width: 480px) {
   nav a {
-    margin: 5px;
     font-size: 12px;
+    margin: 5px;
   }
 
-  .foto-galeria {
-    flex-basis: 88%;
-    min-height: 230px;
+  .boas-vindas {
+    background-position: center center;
+  }
+
+  .foto-slide {
+    min-height: 100svh;
   }
 }
 </style>
@@ -426,182 +243,242 @@ footer {
 
 <body>
 
-<div id="entrada" onclick="abrirConvite()">
+<!-- ENVELOPE -->
+
+<div id="entrada">
   <img
     src="file_000000004ad8820e8dbd56cef1c6148f.png"
-    alt="Envelope do casamento Andreza e Fernando">
-  <button id="abrir" aria-label="Abrir convite"></button>
+    alt="Envelope do convite de Andreza e Fernando">
+
+  <button
+    id="abrir"
+    type="button"
+    aria-label="Abrir convite">
+  </button>
 </div>
+
+<!-- SITE -->
 
 <main id="conteudo">
 
-<header>
-  <p>Com a bênção de Deus</p>
-  <h1>Andreza & Fernando</h1>
-  <div class="detalhe"></div>
-  <p class="frase">Um amor, uma promessa, para sempre.</p>
-  <p>19 de junho de 2027</p>
-</header>
+  <!-- BOAS-VINDAS -->
 
-<nav>
-  <a href="#historia">Nossa história</a>
-  <a href="#fotos">Fotos</a>
-  <a href="#cerimonia">O casamento</a>
-  <a href="#traje">Traje</a>
-  <a href="#confirmacao">RSVP</a>
-  <a href="#presentes">Presentes</a>
-  <a href="#versiculos">Mensagens</a>
-  <a href="#local">Localização</a>
-</nav>
-
-<section id="historia">
-  <h2>Seja bem-vindo à nossa história!</h2>
-  <div class="detalhe"></div>
-
-  <div class="caixa">
-    Existem encontros que não acontecem por acaso.
-    Deus, em Sua infinita bondade, conduz caminhos,
-    aproxima corações e transforma sonhos em promessas.
-
-    <p>
-      Nossa história é construída sobre o amor, a fé,
-      o respeito e a certeza de que, quando Deus está
-      à frente, cada passo tem um propósito.
-    </p>
-
-    <p>
-      Com alegria, queremos celebrar esse novo capítulo
-      ao lado das pessoas que amamos.
-    </p>
-  </div>
-</section>
-
-<section id="fotos">
-  <h2>Nossos momentos</h2>
-  <div class="detalhe"></div>
-  <p>Um pouquinho da nossa história em imagens.</p>
-
-  <div class="galeria">
-    <div class="foto-galeria">Nossa foto 1</div>
-    <div class="foto-galeria">Nossa foto 2</div>
-    <div class="foto-galeria">Nossa foto 3</div>
-    <div class="foto-galeria">Nossa foto 4</div>
+  <div class="boas-vindas">
+    <div class="boas-vindas-conteudo">
+      <h1>Seja bem-vindo à nossa história!</h1>
+      <div class="detalhe"></div>
+      <p>Um amor, uma promessa, para sempre.</p>
+      <p>Andreza & Fernando</p>
+    </div>
   </div>
 
-  <p class="legenda-galeria">
-    Deslize para o lado para ver nossos momentos.
-  </p>
-</section>
+  <!-- GALERIA -->
 
-<section id="cerimonia">
-  <h2>O grande dia</h2>
-  <div class="detalhe"></div>
+  <div class="galeria" id="galeria">
 
-  <div class="caixa">
-    <h3>Andreza & Fernando</h3>
-    <p>19 de junho de 2027</p>
-    <p>Sítio Ágape</p>
-    <p>Santa Isabel – SP</p>
-    <p>Será uma alegria compartilhar esse dia com você!</p>
-  </div>
-</section>
+    <div class="foto-slide">
+      <img
+        src="IMG-20261128-WA0136.jpg"
+        alt="Momento especial de Andreza e Fernando">
+    </div>
 
-<section id="traje">
-  <h2>Traje dos convidados</h2>
-  <div class="detalhe"></div>
+    <div class="foto-slide">
+      <img
+        src="IMG-20261128-WA0137.jpg"
+        alt="Foto de Andreza e Fernando">
+    </div>
 
-  <div class="caixa">
-    <h3>Esporte Fino ou Social</h3>
-    <p>
-      Pedimos, com carinho, que evitem roupas brancas
-      ou em tons muito próximos ao branco.
-    </p>
-    <p>
-      Algumas cores serão reservadas para pessoas
-      especiais da cerimônia.
-    </p>
-  </div>
-</section>
+    <div class="foto-slide">
+      <img
+        src="IMG-20261128-WA0139.jpg"
+        alt="Recordação do casal">
+    </div>
 
-<section id="confirmacao">
-  <h2>Confirme sua presença</h2>
-  <div class="detalhe"></div>
+    <div class="foto-slide">
+      <img
+        src="foto-andreza-fernando.jpg"
+        alt="Andreza e Fernando">
+    </div>
 
-  <div class="caixa">
-    <p>Sua presença é muito importante para nós!</p>
-    <p>
-      Em breve disponibilizaremos o formulário
-      seguro para confirmação.
-    </p>
-  </div>
-</section>
-
-<section id="presentes">
-  <h2>Lista de presentes</h2>
-  <div class="detalhe"></div>
-
-  <div class="caixa">
-    <p>
-      O maior presente será ter você conosco.
-      Também estamos preparando uma lista de
-      contribuições para quem desejar nos presentear.
-    </p>
-    <p>Em breve, mais informações.</p>
-  </div>
-</section>
-
-<section id="versiculos">
-  <h2>Palavras para nossa união</h2>
-  <div class="detalhe"></div>
-
-  <div class="caixa">
-    “O amor é paciente, o amor é bondoso.”
-    <p>1 Coríntios 13:4</p>
   </div>
 
-  <div class="caixa">
-    “Assim, eles já não são dois, mas sim uma só carne.
-    Portanto, o que Deus uniu, ninguém separe.”
-    <p>Mateus 19:6</p>
+  <div class="indicacao-fotos">
+    Deslize para o lado para conhecer nossos momentos.
   </div>
 
-  <div class="caixa">
-    “Acima de tudo, porém, revistam-se do amor,
-    que é o elo perfeito.”
-    <p>Colossenses 3:14</p>
-  </div>
+  <!-- MENU -->
 
-  <div class="caixa">
-    “Melhor é serem dois do que um.”
-    <p>Eclesiastes 4:9</p>
-  </div>
-</section>
+  <nav>
+    <a href="#historia">Nossa história</a>
+    <a href="#cerimonia">O casamento</a>
+    <a href="#traje">Traje</a>
+    <a href="#confirmacao">RSVP</a>
+    <a href="#presentes">Presentes</a>
+    <a href="#versiculos">Mensagens</a>
+    <a href="#local">Localização</a>
+  </nav>
 
-<section id="local">
-  <h2>Como chegar</h2>
-  <div class="detalhe"></div>
+  <!-- NOSSA HISTÓRIA -->
 
-  <div class="caixa">
-    <p>Sítio Ágape</p>
-    <p>Santa Isabel – SP</p>
-    <p>Em breve disponibilizaremos o mapa e as orientações.</p>
-  </div>
-</section>
+  <section id="historia">
+    <h2>Nossa história</h2>
+    <div class="detalhe"></div>
 
-<footer>
-  <h2>Andreza & Fernando</h2>
-  <p>Um amor, uma promessa, para sempre.</p>
-  <p>19.06.2027</p>
-</footer>
+    <div class="caixa">
+      Existem encontros que não acontecem por acaso.
+      Deus, em Sua infinita bondade, conduz caminhos,
+      aproxima corações e transforma sonhos em promessas.
+
+      <p>
+        Nossa história é construída sobre o amor, a fé,
+        o respeito e a certeza de que, quando Deus está
+        à frente, cada passo tem um propósito.
+      </p>
+
+      <p>
+        Com alegria, queremos celebrar esse novo capítulo
+        ao lado das pessoas que amamos.
+      </p>
+    </div>
+  </section>
+
+  <!-- CERIMÔNIA -->
+
+  <section id="cerimonia">
+    <h2>O grande dia</h2>
+    <div class="detalhe"></div>
+
+    <div class="caixa">
+      <h3>Andreza & Fernando</h3>
+      <p>19 de junho de 2027</p>
+      <p>Sítio Ágape</p>
+      <p>Santa Isabel – SP</p>
+      <p>
+        Será uma alegria compartilhar esse dia
+        tão especial com você!
+      </p>
+    </div>
+  </section>
+
+  <!-- TRAJE -->
+
+  <section id="traje">
+    <h2>Traje dos convidados</h2>
+    <div class="detalhe"></div>
+
+    <div class="caixa">
+      <h3>Esporte Fino ou Social</h3>
+
+      <p>
+        Pedimos, com carinho, que evitem roupas brancas
+        ou em tons muito próximos ao branco.
+      </p>
+
+      <p>
+        Algumas cores serão reservadas para pessoas
+        especiais da cerimônia.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONFIRMAÇÃO -->
+
+  <section id="confirmacao">
+    <h2>Confirme sua presença</h2>
+    <div class="detalhe"></div>
+
+    <div class="caixa">
+      <p>
+        Sua presença é muito importante para nós!
+      </p>
+
+      <p>
+        Em breve disponibilizaremos o formulário
+        seguro para confirmação.
+      </p>
+    </div>
+  </section>
+
+  <!-- PRESENTES -->
+
+  <section id="presentes">
+    <h2>Lista de presentes</h2>
+    <div class="detalhe"></div>
+
+    <div class="caixa">
+      <p>
+        O maior presente será ter você conosco.
+        Também estamos preparando uma lista de
+        contribuições para quem desejar nos presentear.
+      </p>
+
+      <p>Em breve, mais informações.</p>
+    </div>
+  </section>
+
+  <!-- VERSÍCULOS -->
+
+  <section id="versiculos">
+    <h2>Palavras para nossa união</h2>
+    <div class="detalhe"></div>
+
+    <div class="caixa">
+      “O amor é paciente, o amor é bondoso.”
+      <p>1 Coríntios 13:4</p>
+    </div>
+
+    <div class="caixa">
+      “Assim, eles já não são dois, mas sim uma só carne.
+      Portanto, o que Deus uniu, ninguém separe.”
+      <p>Mateus 19:6</p>
+    </div>
+
+    <div class="caixa">
+      “Acima de tudo, porém, revistam-se do amor,
+      que é o elo perfeito.”
+      <p>Colossenses 3:14</p>
+    </div>
+
+    <div class="caixa">
+      “Melhor é serem dois do que um.”
+      <p>Eclesiastes 4:9</p>
+    </div>
+  </section>
+
+  <!-- LOCALIZAÇÃO -->
+
+  <section id="local">
+    <h2>Como chegar</h2>
+    <div class="detalhe"></div>
+
+    <div class="caixa">
+      <p>Sítio Ágape</p>
+      <p>Santa Isabel – SP</p>
+      <p>
+        Em breve disponibilizaremos o mapa
+        e as orientações.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <h2>Andreza & Fernando</h2>
+    <p>Um amor, uma promessa, para sempre.</p>
+    <p>19.06.2027</p>
+  </footer>
 
 </main>
 
 <script>
-function abrirConvite() {
-  document.getElementById("entrada").style.display = "none";
-  document.getElementById("conteudo").style.display = "block";
+const botaoAbrir = document.getElementById("abrir");
+const entrada = document.getElementById("entrada");
+const conteudo = document.getElementById("conteudo");
+
+botaoAbrir.addEventListener("click", function() {
+  entrada.style.display = "none";
+  conteudo.style.display = "block";
   window.scrollTo(0, 0);
-}
+});
 </script>
 
 </body>
