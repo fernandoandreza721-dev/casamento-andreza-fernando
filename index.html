@@ -1,1 +1,358 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andreza & Fernando</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+:root {
+  --serenity: #AFC6D5;
+  --blue: #718FA7;
+  --dark-blue: #536F89;
+  --ivory: #F7F1E7;
+  --gold: #C5A66D;
+  --green: #71866F;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle, #fffdf9, var(--ivory));
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--dark-blue);
+}
+
+.stage {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 35px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.botanical {
+  position: absolute;
+  width: min(48vw, 210px);
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.top-left { top: 0; left: 0; }
+.bottom-right {
+  bottom: 0;
+  right: 0;
+  transform: rotate(180deg);
+}
+
+.heading {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  color: #a38d68;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.names {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(48px, 12vw, 68px);
+  font-weight: normal;
+  color: var(--dark-blue);
+  margin: 15px 0 5px;
+}
+
+.date-top {
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: #9d875f;
+}
+
+.envelope-area {
+  width: min(350px, 88vw);
+  height: 300px;
+  margin-top: 20px;
+  position: relative;
+  perspective: 1100px;
+  cursor: pointer;
+  z-index: 2;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.envelope {
+  position: absolute;
+  width: 100%;
+  height: 200px;
+  bottom: 20px;
+  background: linear-gradient(145deg, #f5eddf, #e8dcc8);
+  border: 1px solid #c9b58e;
+  box-shadow: 0 18px 35px #78694c30;
+}
+
+.paper {
+  position: absolute;
+  left: 6%;
+  bottom: 12px;
+  width: 88%;
+  height: 255px;
+  padding: 24px 13px;
+  text-align: center;
+  background: #fffdf8;
+  border: 1px solid #d7c49e;
+  opacity: 0;
+  transform: translateY(0);
+  transition: transform 1.5s ease, opacity .7s ease;
+  z-index: 1;
+}
+
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid #e6dbc5;
+}
+
+.paper-content {
+  position: relative;
+  z-index: 1;
+}
+
+.paper .names {
+  font-size: 43px;
+  line-height: 1.15;
+  margin: 13px 0;
+}
+
+.paper p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #796e5f;
+  margin: 8px auto;
+}
+
+.paper .wedding-date {
+  color: #a0875a;
+  font-size: 20px;
+  letter-spacing: 2px;
+  margin-top: 14px;
+}
+
+.paper .place {
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(145deg, #f0e5d3, #e3d4bd);
+  clip-path: polygon(0 0, 50% 63%, 100% 0, 100% 100%, 0 100%);
+}
+
+.flap {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: linear-gradient(160deg, #f9f3e9, #ddceb7);
+  clip-path: polygon(0 0, 100% 0, 50% 64%);
+  transform-origin: top center;
+  transition: transform 1.1s ease;
+}
+
+.seal {
+  position: absolute;
+  top: 102px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 65px;
+  height: 65px;
+  z-index: 5;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #c5d7e1, #829fb4 65%, #617e98);
+  border: 2px solid var(--gold);
+  box-shadow: 0 3px 9px #4e627536;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff8e9;
+}
+
+.seal svg {
+  width: 49px;
+  height: 49px;
+}
+
+.hint {
+  margin-top: 9px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #9d896b;
+  position: relative;
+  z-index: 2;
+}
+
+.envelope-area.open .flap {
+  transform: rotateX(180deg);
+}
+
+.envelope-area.open .seal {
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+
+.envelope-area.open .paper {
+  opacity: 1;
+  transform: translateY(-125px);
+  z-index: 6;
+}
+
+.envelope-area.open .pocket {
+  opacity: .25;
+}
+
+.envelope-area.open {
+  cursor: default;
+}
+
+@media(max-width:380px) {
+  .paper { height: 250px; }
+  .paper .names { font-size: 38px; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="stage">
+
+<!-- Flores e folhagens em SVG -->
+<svg class="botanical top-left" viewBox="0 0 210 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M5 220 Q45 160 85 100 Q110 65 145 15" stroke="#71866F" stroke-width="2"/>
+  <path d="M48 165 Q12 115 7 88 Q42 93 59 137" fill="#91A88A"/>
+  <path d="M75 124 Q100 77 129 73 Q119 110 85 139" fill="#71866F"/>
+  <path d="M30 190 Q15 157 0 153 Q4 183 35 205" fill="#9DAF91"/>
+  <path d="M100 91 Q78 54 91 28 Q120 49 111 84" fill="#839B7C"/>
+  <g fill="#AFC6D5" stroke="#7896AD" stroke-width="1">
+    <ellipse cx="135" cy="51" rx="9" ry="20" transform="rotate(-25 135 51)"/>
+    <ellipse cx="135" cy="51" rx="9" ry="20" transform="rotate(47 135 51)"/>
+    <ellipse cx="135" cy="51" rx="9" ry="20" transform="rotate(119 135 51)"/>
+    <ellipse cx="135" cy="51" rx="9" ry="20" transform="rotate(191 135 51)"/>
+    <circle cx="135" cy="51" r="6" fill="#C5A66D"/>
+    <ellipse cx="66" cy="75" rx="8" ry="16" transform="rotate(-25 66 75)"/>
+    <ellipse cx="66" cy="75" rx="8" ry="16" transform="rotate(47 66 75)"/>
+    <ellipse cx="66" cy="75" rx="8" ry="16" transform="rotate(119 66 75)"/>
+    <ellipse cx="66" cy="75" rx="8" ry="16" transform="rotate(191 66 75)"/>
+    <circle cx="66" cy="75" r="5" fill="#C5A66D"/>
+  </g>
+  <g fill="#C5D6E0">
+    <circle cx="166" cy="91" r="5"/>
+    <circle cx="177" cy="102" r="4"/>
+    <circle cx="154" cy="105" r="4"/>
+  </g>
+</svg>
+
+<svg class="botanical bottom-right" viewBox="0 0 210 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M5 220 Q45 160 85 100 Q110 65 145 15" stroke="#71866F" stroke-width="2"/>
+  <path d="M48 165 Q12 115 7 88 Q42 93 59 137" fill="#91A88A"/>
+  <path d="M75 124 Q100 77 129 73 Q119 110 85 139" fill="#71866F"/>
+  <path d="M30 190 Q15 157 0 153 Q4 183 35 205" fill="#9DAF91"/>
+  <path d="M100 91 Q78 54 91 28 Q120 49 111 84" fill="#839B7C"/>
+  <g fill="#AFC6D5" stroke="#7896AD" stroke-width="1">
+    <ellipse cx="135" cy="51" rx="9" ry="20" transform="rotate(-25 135 51)"/>
+    <ellipse cx="135" cy="51" rx="9" ry="20" transform="rotate(47 135 51)"/>
+    <ellipse cx="135" cy="51" rx="9" ry="20" transform="rotate(119 135 51)"/>
+    <ellipse cx="135" cy="51" rx="9" ry="20" transform="rotate(191 135 51)"/>
+    <circle cx="135" cy="51" r="6" fill="#C5A66D"/>
+    <ellipse cx="66" cy="75" rx="8" ry="16" transform="rotate(-25 66 75)"/>
+    <ellipse cx="66" cy="75" rx="8" ry="16" transform="rotate(47 66 75)"/>
+    <ellipse cx="66" cy="75" rx="8" ry="16" transform="rotate(119 66 75)"/>
+    <ellipse cx="66" cy="75" rx="8" ry="16" transform="rotate(191 66 75)"/>
+    <circle cx="66" cy="75" r="5" fill="#C5A66D"/>
+  </g>
+</svg>
+
+<header class="heading">
+  <div class="eyebrow">Um amor, uma promessa, para sempre</div>
+  <h1 class="names">Andreza & Fernando</h1>
+  <div class="date-top">19 • 06 • 2027</div>
+</header>
+
+<div class="envelope-area" id="envelope" onclick="openInvitation()">
+
+  <div class="envelope">
+
+    <section class="paper">
+      <div class="paper-content">
+        <div class="eyebrow">Com a bênção de Deus</div>
+
+        <div class="names">
+          Andreza<br>& Fernando
+        </div>
+
+        <p>
+          Com o coração cheio de amor e gratidão,
+          convidamos você para celebrar conosco
+          o início de uma nova história.
+        </p>
+
+        <div class="wedding-date">19 de junho de 2027</div>
+
+        <p class="place">
+          Sítio Ágape<br>
+          Santa Isabel – SP
+        </p>
+      </div>
+    </section>
+
+    <div class="pocket"></div>
+    <div class="flap"></div>
+
+    <div class="seal">
+      <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30 48 C24 41 8 31 8 19 C8 8 23 5 30 17 C37 5 52 8 52 19 C52 31 36 41 30 48Z"
+          fill="none" stroke="#fff4dd" stroke-width="1.5"/>
+        <text x="30" y="31" text-anchor="middle"
+          font-family="Georgia,serif" font-size="12"
+          fill="#fff8e9">A&amp;F</text>
+      </svg>
+    </div>
+
+  </div>
+</div>
+
+<div class="hint" id="hint">
+  TOQUE NO LACRE PARA ABRIR O CONVITE
+</div>
+
+</main>
+
+<script>
+function openInvitation() {
+  const envelope = document.getElementById("envelope");
+  if (!envelope.classList.contains("open")) {
+    envelope.classList.add("open");
+    document.getElementById("hint").style.opacity = "0";
+  }
+}
+</script>
+
+</body>
+  </html>
+          
