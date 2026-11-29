@@ -22,7 +22,7 @@
     body { font-family: 'Montserrat', sans-serif; color: var(--texto); background: var(--fundo); }
     button, a { -webkit-tap-highlight-color: transparent; }
 
-    /* ABERTURA: imagens limpas e legendas abaixo, sem texto sobre as fotos */
+    /* ABERTURA */
     #abertura { position: fixed; inset: 0; z-index: 1000; background: #171717; overflow: hidden; }
     .slides {
       display: flex; width: 100%; height: 100%; overflow-x: auto; overflow-y: hidden;
@@ -49,20 +49,45 @@
       font-weight: 500; line-height: 1.1;
     }
     .slide-texto p { font-size: clamp(.75rem, 2.8vw, .95rem); letter-spacing: .4px; line-height: 1.5; }
+
     .slide-aquarela { background: #f8f7f4; }
     .slide-aquarela img.fundo { height: 100%; flex: 1 1 100%; }
     .slide-aquarela .slide-texto {
-      position: absolute; inset: auto 0 0; background: rgba(35,35,35,.78);
-      min-height: 112px; flex-basis: auto;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      inset: auto;
+      width: 100%;
+      background: rgba(35,35,35,.55);
+      color: #ffffff;
+      min-height: 112px;
+      flex-basis: auto;
     }
+    .slide-aquarela .slide-texto h1,
+    .slide-aquarela .slide-texto p {
+      color: #ffffff;
+    }
+
     .slide-envelope { background: #171717; }
     .slide-envelope img.fundo { height: 100%; flex: 1 1 100%; }
     .envelope-acao {
-      position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%); z-index: 4;
-      border: 1px solid rgba(255,255,255,.9); border-radius: 30px; padding: 14px 27px;
-      background: rgba(255,255,255,.94); color: #526e89; font: 500 .78rem 'Montserrat', sans-serif;
-      letter-spacing: 1.5px; cursor: pointer; box-shadow: 0 4px 18px rgba(0,0,0,.2);
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 30px;
+      padding: 14px 27px;
+      background: rgba(255,255,255,.94);
+      color: #526e89;
+      font: 500 .78rem 'Montserrat', sans-serif;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(0,0,0,.2);
     }
+
     .slide-convite { background: #f8f7f4; }
     .slide-convite img { width: 100%; height: calc(100% - 92px); object-fit: contain; display: block; flex: 1 1 auto; min-height: 0; }
     .convite-acao {
@@ -132,10 +157,11 @@
 
   <div id="abertura">
     <div class="slides" id="slides">
+
       <!-- 1. ENVELOPE -->
       <div class="slide slide-envelope">
         <img class="fundo" src="file_000000004ad8820e8dbd56cef1c6148f.png" alt="Envelope do convite">
-        <button class="envelope-acao" onclick="irParaSlide(1)">ABRIR CONVITE ♡</button>
+        <button class="envelope-acao" onclick="irParaSlide(1)">ABRIR CONVITE</button>
       </div>
 
       <!-- 2. AQUARELA -->
@@ -169,7 +195,7 @@
       <!-- 7. CONVITE -->
       <div class="slide slide-convite">
         <img src="IMG-20261128-WA0147.jpg" alt="Convite de casamento de Andreza e Fernando">
-        <div class="convite-acao"><button onclick="entrarNoSite()">ENTRAR NO SITE ♡</button></div>
+        <div class="convite-acao"><button onclick="entrarNoSite()">ENTRAR NO SITE</button></div>
       </div>
     </div>
     <div class="dica-deslize">DESLIZE PARA CONTINUAR</div>
