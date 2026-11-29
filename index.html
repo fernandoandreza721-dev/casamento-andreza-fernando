@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f8f7f4">
-  <title>Andreza & Fernando | Nosso Casamento</title>
+  <meta name="theme-color" content="#faf9f6">
+  <title>Casamento Andreza & Fernando</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -17,7 +17,6 @@
       --dourado: #b69a62;
       --texto: #4d5359;
       --fundo: #faf9f6;
-      --branco: #ffffff;
     }
 
     * {
@@ -32,21 +31,26 @@
 
     body {
       font-family: 'Montserrat', sans-serif;
-      color: var(--texto);
       background: var(--fundo);
+      color: var(--texto);
+      line-height: 1.7;
     }
 
-    button, a {
-      -webkit-tap-highlight-color: transparent;
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
     }
 
-    /* ABERTURA DO CONVITE */
+    /* ABERTURA EM TELA CHEIA */
 
     #abertura {
       position: fixed;
       inset: 0;
-      z-index: 1000;
-      background: #171717;
+      z-index: 9999;
+      background: #000;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
       overflow: hidden;
     }
 
@@ -59,7 +63,7 @@
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
       scrollbar-width: none;
-      touch-action: pan-x;
+      -webkit-overflow-scrolling: touch;
     }
 
     .slides::-webkit-scrollbar {
@@ -70,448 +74,387 @@
       position: relative;
       flex: 0 0 100%;
       width: 100%;
-      height: 100%;
-      scroll-snap-align: start;
+      height: 100vh;
+      height: 100dvh;
       overflow: hidden;
-      background: #222;
+      scroll-snap-align: start;
+      background: #000;
     }
 
     .slide > img.fundo {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      display: block;
       object-fit: cover;
       object-position: center;
     }
 
     .slide-texto {
       position: absolute;
-      left: 7%;
-      right: 7%;
+      left: 8%;
+      right: 8%;
       bottom: 12%;
-      color: white;
-      text-align: center;
-      text-shadow: 0 2px 12px rgba(0,0,0,.65);
       z-index: 2;
+      text-align: center;
+      color: white;
+      text-shadow: 0 2px 12px rgba(0,0,0,.45);
     }
 
-    .slide-texto h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2rem, 8vw, 3.5rem);
-      font-weight: 500;
-      margin-bottom: 12px;
+    .slide-texto h2 {
+      font-size: clamp(2rem, 7vw, 3.5rem);
+      line-height: 1.1;
+      margin-bottom: 10px;
     }
 
     .slide-texto p {
       font-size: clamp(.85rem, 3vw, 1.1rem);
-      letter-spacing: 1px;
-      line-height: 1.7;
-    }
-
-    .toque {
-      position: absolute;
-      bottom: 4%;
-      left: 0;
-      right: 0;
-      color: white;
-      text-align: center;
-      font-size: .7rem;
       letter-spacing: 2px;
-      text-shadow: 0 2px 8px #000;
-      z-index: 3;
-      pointer-events: none;
     }
 
-    .convite-link {
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      display: block;
+    /* TEXTO CENTRALIZADO NA AQUARELA */
+
+    .slide-aquarela .slide-texto {
+      top: 50%;
+      bottom: auto;
+      left: 8%;
+      right: 8%;
+      transform: translateY(-50%);
+      color: #526e89;
+      text-shadow: none;
     }
 
-    .slide-convite {
-      background: #f8f7f4;
+    .slide-aquarela .slide-texto h2 {
+      font-size: clamp(2.2rem, 8vw, 4rem);
+    }
+
+    .slide-aquarela .slide-texto p {
+      letter-spacing: 1px;
+    }
+
+    /* ENVELOPE */
+
+    .slide-envelope {
       display: flex;
-      align-items: center;
       justify-content: center;
+      align-items: center;
+      background: var(--fundo);
     }
+
+    .slide-envelope img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .botao-envelope {
+      position: absolute;
+      bottom: 12%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 1px solid var(--dourado);
+      background: rgba(250,249,246,.92);
+      color: var(--azul-escuro);
+      padding: 13px 30px;
+      border-radius: 30px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .75rem;
+      letter-spacing: 2px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* CONVITE */
 
     .slide-convite img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      display: block;
+      object-fit: cover;
+      object-position: center;
     }
 
-    /* SITE PRINCIPAL */
+    .botao-entrar {
+      position: absolute;
+      bottom: 7%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 1px solid var(--dourado);
+      background: rgba(250,249,246,.95);
+      color: var(--azul-escuro);
+      padding: 13px 30px;
+      border-radius: 30px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .75rem;
+      letter-spacing: 2px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* SITE */
 
     #site {
       display: none;
-      background: var(--fundo);
-      min-height: 100vh;
-      overflow: hidden;
     }
 
-    .topo {
+    header {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
       text-align: center;
-      padding: 35px 18px 25px;
-      position: relative;
-      background: #fff;
-      overflow: hidden;
+      padding: 60px 20px;
+      background: #f3f1ec;
     }
 
     .monograma {
-      width: min(210px, 58vw);
-      height: auto;
-      display: block;
-      margin: 0 auto 12px;
-      object-fit: contain;
+      width: 125px;
+      max-width: 40%;
+      margin-bottom: 25px;
     }
 
-    .nomes {
-      font-family: 'Cormorant Garamond', serif;
+    header h1 {
       color: var(--azul-escuro);
-      font-size: clamp(2.4rem, 9vw, 4rem);
-      font-weight: 500;
-      line-height: 1.05;
-      position: relative;
-      z-index: 2;
+      font-size: clamp(3rem, 10vw, 5rem);
+      line-height: 1;
     }
 
-    .subtitulo {
+    header p {
+      margin-top: 18px;
       color: var(--dourado);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.3rem;
-      margin-top: 12px;
-      font-style: italic;
-      position: relative;
-      z-index: 2;
-    }
-
-    .data-topo {
-      font-size: .75rem;
-      letter-spacing: 3px;
-      margin-top: 17px;
-      color: #7b8187;
-      position: relative;
-      z-index: 2;
-    }
-
-    /* FLORES NOS CANTINHOS */
-
-    .flor-canto {
-      position: absolute;
-      width: clamp(105px, 24vw, 190px);
-      height: auto;
-      max-height: 180px;
-      object-fit: contain;
-      pointer-events: none;
-      z-index: 1;
-      opacity: .9;
-    }
-
-    .flor-superior-esquerda {
-      top: 0;
-      left: 0;
-      transform: rotate(180deg);
-      transform-origin: center;
-    }
-
-    .flor-superior-direita {
-      top: 0;
-      right: 0;
-    }
-
-    .flor-inferior-esquerda {
-      bottom: 0;
-      left: 0;
-    }
-
-    .flor-inferior-direita {
-      bottom: 0;
-      right: 0;
-      transform: rotate(180deg);
-    }
-
-    .topo .flor-canto {
-      width: clamp(95px, 22vw, 165px);
-      max-height: 145px;
+      letter-spacing: 4px;
+      font-size: .8rem;
+      text-transform: uppercase;
     }
 
     nav {
       display: flex;
-      flex-wrap: wrap;
       justify-content: center;
-      gap: 8px;
-      padding: 15px 12px;
-      background: #f0f2f2;
-      border-top: 1px solid #e5e6e4;
-      border-bottom: 1px solid #e5e6e4;
-      position: relative;
-      z-index: 2;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      padding: 18px 12px;
+      background: var(--azul-escuro);
     }
 
     nav a {
+      color: white;
       text-decoration: none;
-      color: var(--azul-escuro);
       font-size: .7rem;
-      padding: 8px 10px;
-      border: 1px solid #d5dce1;
-      border-radius: 30px;
-      background: white;
+      letter-spacing: 1px;
+      text-transform: uppercase;
     }
 
     section {
-      padding: 58px 22px;
+      padding: 75px 20px;
       text-align: center;
-      max-width: 900px;
-      margin: auto;
-      scroll-margin-top: 20px;
-      position: relative;
-      overflow: hidden;
+    }
+
+    .secao-clara {
+      background: #f3f1ec;
     }
 
     .titulo-secao {
-      font-family: 'Cormorant Garamond', serif;
       color: var(--azul-escuro);
-      font-size: clamp(2rem, 7vw, 3rem);
-      font-weight: 500;
-      margin-bottom: 18px;
-      position: relative;
-      z-index: 2;
+      font-size: clamp(2.3rem, 7vw, 3.4rem);
+      margin-bottom: 20px;
     }
 
     .linha-dourada {
-      width: 65px;
+      width: 55px;
       height: 1px;
       background: var(--dourado);
-      margin: 0 auto 25px;
-      position: relative;
-      z-index: 2;
+      margin: 0 auto 30px;
     }
 
-    .texto {
-      max-width: 680px;
-      margin: auto;
-      font-size: .9rem;
-      line-height: 2;
-      color: #626970;
-      position: relative;
-      z-index: 2;
+    .conteudo {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .conteudo p {
+      margin-bottom: 18px;
+      font-size: .92rem;
     }
 
     /* CONTAGEM REGRESSIVA */
 
-    .contagem {
-      background: #eef1f3;
-      padding: 55px 15px;
-      text-align: center;
-    }
-
-    .contagem h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.2rem;
-      font-weight: 500;
-      color: var(--azul-escuro);
-      margin-bottom: 25px;
-    }
-
-    .relogio {
+    .contador {
       display: flex;
       justify-content: center;
       gap: 12px;
       flex-wrap: wrap;
+      margin-top: 30px;
     }
 
-    .tempo {
-      min-width: 68px;
-      padding: 13px 8px;
+    .contador-item {
+      min-width: 70px;
+      padding: 15px 10px;
       background: white;
-      border: 1px solid #dce1e4;
-      border-radius: 8px;
+      border: 1px solid #e5dfd2;
     }
 
-    .tempo strong {
+    .contador-item strong {
       display: block;
+      color: var(--azul-escuro);
       font-family: 'Cormorant Garamond', serif;
       font-size: 2rem;
-      font-weight: 600;
-      color: var(--azul-escuro);
+      line-height: 1.1;
     }
 
-    .tempo span {
-      font-size: .62rem;
+    .contador-item span {
+      font-size: .65rem;
+      text-transform: uppercase;
       letter-spacing: 1px;
-      color: #7c858c;
     }
 
-    /* HISTÓRIA */
+    /* FOTOS */
 
-    .historia {
-      background: white;
+    .galeria {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      max-width: 850px;
+      margin: 35px auto 0;
+    }
+
+    .galeria img {
+      display: block;
+      width: 100%;
+      max-height: 650px;
+      object-fit: cover;
+      border-radius: 2px;
     }
 
     /* DATA E LOCAL */
 
-    .detalhe {
-      background: #f1f3f3;
-      border-radius: 12px;
-      padding: 24px 15px;
-      margin: 14px auto;
-      max-width: 570px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .detalhe h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.6rem;
+    .informacao-destaque {
       color: var(--azul-escuro);
-      margin-bottom: 8px;
-      font-weight: 500;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      margin: 12px 0;
     }
 
-    .detalhe p {
-      line-height: 1.8;
+    /* TRAJES */
+
+    .aviso-traje {
+      max-width: 720px;
+      margin: 25px auto;
+      padding: 20px;
+      background: white;
+      border-left: 3px solid var(--dourado);
+      text-align: left;
       font-size: .9rem;
     }
 
-    /* TRAJE */
+    .titulo-cores {
+      color: var(--azul-escuro);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      margin: 35px 0 10px;
+    }
 
-    .observacao {
-      background: white;
-      border-left: 3px solid var(--dourado);
-      padding: 18px;
-      margin: 20px auto;
+    .paleta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
       max-width: 650px;
+      margin: 25px auto;
+    }
+
+    .cor-item {
+      background: white;
+      padding: 12px;
+      border: 1px solid #e9e5dc;
+      display: flex;
+      align-items: center;
+      gap: 12px;
       text-align: left;
+      font-size: .76rem;
+    }
+
+    .amostra-cor {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,.12);
+    }
+
+    .cores-reservadas {
+      max-width: 650px;
+      margin: 25px auto;
+      padding: 18px;
+      background: #f3f1ec;
       font-size: .85rem;
-      line-height: 1.9;
-      position: relative;
-      z-index: 2;
     }
 
-    .observacao strong {
-      font-weight: 700;
-      color: #454c52;
+    .observacao-traje {
+      max-width: 720px;
+      margin: 25px auto 0;
+      padding: 20px;
+      background: white;
+      font-size: .9rem;
+      text-align: left;
     }
 
-    /* CONFIRMAÇÃO */
+    /* BOTÕES */
 
     .botao {
       display: inline-block;
-      margin-top: 20px;
-      padding: 14px 25px;
-      background: var(--azul-escuro);
+      margin-top: 18px;
+      padding: 13px 28px;
       color: white;
-      border-radius: 30px;
+      background: var(--azul-escuro);
       text-decoration: none;
-      font-size: .8rem;
+      border-radius: 30px;
+      font-size: .75rem;
       letter-spacing: 1px;
-      border: none;
-      cursor: pointer;
-    }
-
-    .aviso {
-      font-size: .76rem;
-      color: #858b90;
-      line-height: 1.8;
-      max-width: 550px;
-      margin: 15px auto 0;
-    }
-
-    /* PRESENTES */
-
-    .presente {
-      background: #f1f3f3;
-    }
-
-    /* VERSÍCULOS */
-
-    .versiculo {
-      max-width: 650px;
-      margin: 20px auto;
-      padding: 20px;
-      background: white;
-      border-radius: 10px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .versiculo p {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
-      color: #596d80;
-      line-height: 1.6;
-      font-style: italic;
-    }
-
-    .versiculo span {
-      display: block;
-      margin-top: 10px;
-      color: var(--dourado);
-      font-size: .72rem;
-      letter-spacing: 1px;
+      text-transform: uppercase;
     }
 
     /* RODAPÉ */
 
     footer {
-      background: #e9eef1;
+      padding: 50px 20px;
       text-align: center;
-      padding: 40px 18px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    footer .monograma {
-      width: 135px;
-      position: relative;
-      z-index: 2;
+      background: var(--azul-escuro);
+      color: white;
     }
 
     footer h2 {
-      font-family: 'Cormorant Garamond', serif;
-      color: var(--azul-escuro);
-      font-size: 2.2rem;
-      font-weight: 500;
-      position: relative;
-      z-index: 2;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
     }
 
     footer p {
-      color: #7b858c;
-      font-size: .75rem;
-      margin-top: 10px;
-      letter-spacing: 1px;
-      position: relative;
-      z-index: 2;
-    }
-
-    @media (max-width: 480px) {
-      .flor-canto {
-        width: 105px;
-        max-height: 115px;
-      }
-
-      .topo .flor-canto {
-        width: 90px;
-        max-height: 100px;
-      }
-
-      .topo {
-        padding-top: 45px;
-      }
+      font-size: .8rem;
     }
 
     @media (min-width: 700px) {
-      nav a {
-        font-size: .78rem;
-        padding: 10px 14px;
+      .galeria {
+        grid-template-columns: repeat(2, 1fr);
       }
 
-      section {
-        padding: 75px 30px;
+      .paleta {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 380px) {
+      .paleta {
+        gap: 8px;
+      }
+
+      .cor-item {
+        padding: 9px;
+        gap: 8px;
+        font-size: .68rem;
+      }
+
+      .amostra-cor {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
       }
     }
   </style>
@@ -519,302 +462,337 @@
 
 <body>
 
-  <!-- ABERTURA: ENVELOPE, AQUARELA, FOTOS E CONVITE -->
+  <!-- ABERTURA E FOTOS -->
 
   <div id="abertura">
     <div class="slides" id="slides">
 
-      <!-- 1. ENVELOPE -->
-      <div class="slide">
-        <img class="fundo" src="file_000000004ad8820e8dbd56cef1c6148f.png" alt="Envelope do convite">
-        <button class="convite-link" onclick="irParaSlide(1)" aria-label="Abrir convite" style="background:transparent;border:0;cursor:pointer;"></button>
-        <div class="toque">TOQUE PARA ABRIR</div>
+      <!-- ENVELOPE -->
+      <div class="slide slide-envelope">
+        <img src="file_000000004ad8820e8dbd56cef1c6148f.png" alt="Envelope do convite">
+        <button class="botao-envelope" onclick="irParaSlide(1)">
+          TOQUE PARA ABRIR
+        </button>
       </div>
 
-      <!-- 2. AQUARELA -->
-      <div class="slide">
+      <!-- AQUARELA -->
+      <div class="slide slide-aquarela">
         <img class="fundo" src="IMG-20261128-WA0124(1).jpg" alt="Aquarela do convite">
         <div class="slide-texto">
-          <h1>Seja bem-vindo à nossa história!</h1>
-          <p>Um amor, uma promessa, para sempre.</p>
+          <h2>Andreza & Fernando</h2>
+          <p>Com alegria, convidamos você para celebrar o nosso amor.</p>
         </div>
-        <div class="toque">DESLIZE PARA CONTINUAR</div>
       </div>
 
-      <!-- 3. FOTO -->
+      <!-- FOTO 1 -->
       <div class="slide">
-        <img class="fundo" src="IMG-20261128-WA0136.jpg" alt="Foto de Andreza e Fernando">
-        <div class="slide-texto">
-          <h1>Dois caminhos...</h1>
-          <p>Que Deus, em Seu tempo, fez se encontrar.</p>
-        </div>
-        <div class="toque">DESLIZE PARA CONTINUAR</div>
+        <img class="fundo" src="IMG-20261128-WA0136.jpg" alt="Andreza e Fernando">
       </div>
 
-      <!-- 4. FOTO -->
+      <!-- FOTO 2 -->
       <div class="slide">
-        <img class="fundo" src="IMG-20261128-WA0137.jpg" alt="Foto de Andreza e Fernando">
-        <div class="slide-texto">
-          <h1>Uma só história</h1>
-          <p>Construída com carinho, fé e amor.</p>
-        </div>
-        <div class="toque">DESLIZE PARA CONTINUAR</div>
+        <img class="fundo" src="IMG-20261128-WA0137.jpg" alt="Andreza e Fernando">
       </div>
 
-      <!-- 5. FOTO -->
+      <!-- FOTO 3 -->
       <div class="slide">
-        <img class="fundo" src="IMG-20261128-WA0139.jpg" alt="Foto de Andreza e Fernando">
-        <div class="slide-texto">
-          <h1>Uma promessa</h1>
-          <p>De caminhar lado a lado, todos os dias.</p>
-        </div>
-        <div class="toque">DESLIZE PARA CONTINUAR</div>
+        <img class="fundo" src="IMG-20261128-WA0139.jpg" alt="Andreza e Fernando">
       </div>
 
-      <!-- 6. FOTO -->
+      <!-- FOTO 4 -->
       <div class="slide">
         <img class="fundo" src="foto-andreza-fernando.jpg" alt="Andreza e Fernando">
-        <div class="slide-texto">
-          <h1>Nosso grande dia</h1>
-          <p>Está chegando. E queremos você conosco!</p>
-        </div>
-        <div class="toque">DESLIZE PARA CONTINUAR</div>
       </div>
 
-      <!-- 7. CONVITE -->
+      <!-- CONVITE -->
       <div class="slide slide-convite">
-        <img src="IMG-20261128-WA0147.jpg" alt="Convite de casamento de Andreza e Fernando">
-        <button class="convite-link" onclick="entrarNoSite()" aria-label="Entrar no site" style="background:transparent;border:0;cursor:pointer;"></button>
+        <img src="IMG-20261128-WA0147.jpg" alt="Convite de casamento">
+        <button class="botao-entrar" onclick="entrarNoSite()">
+          ENTRAR NO SITE
+        </button>
       </div>
 
     </div>
   </div>
 
-  <!-- SITE PRINCIPAL -->
+  <!-- CONTEÚDO DO SITE -->
 
   <main id="site">
 
-    <header class="topo">
-      <img class="flor-canto flor-superior-esquerda" src="IMG_20261129_150829.jpg" alt="">
-      <img class="flor-canto flor-superior-direita" src="IMG_20261129_150829.jpg" alt="">
-
+    <header>
       <img class="monograma" src="monograma-andreza-fernando.jpg" alt="Monograma Andreza e Fernando">
-      <h1 class="nomes">Andreza & Fernando</h1>
-      <p class="subtitulo">Um amor, uma promessa, para sempre.</p>
-      <p class="data-topo">19 DE JUNHO DE 2027</p>
+      <h1>Andreza & Fernando</h1>
+      <p>19 de junho de 2027</p>
     </header>
 
     <nav>
-      <a href="#historia">Nossa história</a>
-      <a href="#data">Data e horário</a>
-      <a href="#local">Localização</a>
-      <a href="#traje">Traje</a>
-      <a href="#presenca">Confirmação</a>
+      <a href="#nossa-historia">Nossa história</a>
+      <a href="#data">O grande dia</a>
+      <a href="#traje">Trajes</a>
+      <a href="#confirmacao">Confirmação</a>
       <a href="#presentes">Presentes</a>
-      <a href="#versiculos">Mensagens</a>
     </nav>
 
-    <!-- CONTAGEM -->
-    <div class="contagem">
-      <h2>Contagem regressiva para o nosso sim!</h2>
-      <div class="relogio">
-        <div class="tempo">
-          <strong id="dias">0</strong>
-          <span>DIAS</span>
-        </div>
-        <div class="tempo">
-          <strong id="horas">0</strong>
-          <span>HORAS</span>
-        </div>
-        <div class="tempo">
-          <strong id="minutos">0</strong>
-          <span>MINUTOS</span>
-        </div>
-        <div class="tempo">
-          <strong id="segundos">0</strong>
-          <span>SEGUNDOS</span>
-        </div>
+    <!-- NOSSA HISTÓRIA -->
+
+    <section id="nossa-historia">
+      <div class="conteudo">
+        <h2 class="titulo-secao">Nossa história</h2>
+        <div class="linha-dourada"></div>
+
+        <p>
+          Existem encontros que parecem escritos por Deus.
+          Em meio aos caminhos da vida, nossos destinos se cruzaram
+          e, pouco a pouco, construímos uma história de amor,
+          companheirismo e sonhos.
+        </p>
+
+        <p>
+          Hoje, queremos celebrar esse amor ao lado das pessoas
+          especiais que fazem parte da nossa caminhada.
+          Será uma alegria ter você conosco nesse dia tão esperado!
+        </p>
       </div>
-    </div>
 
-    <!-- HISTÓRIA -->
-    <section id="historia" class="historia">
-      <img class="flor-canto flor-superior-esquerda" src="IMG_20261129_150829.jpg" alt="">
-      <img class="flor-canto flor-inferior-direita" src="IMG_20261129_150829.jpg" alt="">
-
-      <h2 class="titulo-secao">Nossa história</h2>
-      <div class="linha-dourada"></div>
-
-      <div class="texto">
-        <p>
-          Existem encontros que não acontecem por acaso.
-          São caminhos que Deus prepara, corações que se aproximam
-          e histórias que começam a ser escritas no tempo certo.
-        </p>
-        <br>
-        <p>
-          A nossa história é feita de amor, fé, companheirismo
-          e da certeza de que, quando Deus está à frente,
-          cada passo tem um propósito.
-        </p>
-        <br>
-        <p>
-          Agora, chegou o momento de celebrar uma nova etapa:
-          unir nossas vidas diante de Deus e das pessoas que amamos.
-        </p>
-        <br>
-        <p>
-          Será uma alegria ter você conosco nesse dia tão especial!
-        </p>
+      <div class="galeria">
+        <img src="IMG-20261128-WA0136.jpg" alt="Foto do casal">
+        <img src="IMG-20261128-WA0137.jpg" alt="Foto do casal">
       </div>
     </section>
 
-    <!-- DATA -->
+    <!-- CONTAGEM REGRESSIVA -->
+
+    <section class="secao-clara">
+      <div class="conteudo">
+        <h2 class="titulo-secao">Contagem regressiva</h2>
+        <div class="linha-dourada"></div>
+
+        <p>Está chegando o dia de celebrarmos o nosso amor!</p>
+
+        <div class="contador">
+          <div class="contador-item">
+            <strong id="dias">0</strong>
+            <span>Dias</span>
+          </div>
+
+          <div class="contador-item">
+            <strong id="horas">0</strong>
+            <span>Horas</span>
+          </div>
+
+          <div class="contador-item">
+            <strong id="minutos">0</strong>
+            <span>Minutos</span>
+          </div>
+
+          <div class="contador-item">
+            <strong id="segundos">0</strong>
+            <span>Segundos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- O GRANDE DIA -->
+
     <section id="data">
-      <h2 class="titulo-secao">Data e horário</h2>
-      <div class="linha-dourada"></div>
+      <div class="conteudo">
+        <h2 class="titulo-secao">O grande dia</h2>
+        <div class="linha-dourada"></div>
 
-      <div class="detalhe">
-        <h3>19 de junho de 2027</h3>
-        <p>Sábado, às 15 horas</p>
-      </div>
+        <p class="informacao-destaque">
+          <strong>19 de junho de 2027</strong>
+        </p>
 
-      <p class="texto">
-        Prepare o coração para celebrar conosco esse momento
-        único e cheio de amor.
-      </p>
-    </section>
+        <p><strong>Sábado, às 15 horas</strong></p>
 
-    <!-- LOCALIZAÇÃO -->
-    <section id="local" class="presente">
-      <h2 class="titulo-secao">Localização</h2>
-      <div class="linha-dourada"></div>
+        <p class="informacao-destaque">
+          <strong>Sítio Ágape</strong>
+        </p>
 
-      <div class="detalhe">
-        <h3>Sítio Ágape</h3>
-        <p>Santa Isabel – SP</p>
-      </div>
+        <p><strong>Santa Isabel – SP</strong></p>
 
-      <p class="texto">
-        Estamos preparando tudo com muito carinho para receber você.
-        Em breve, compartilharemos mais orientações sobre o local.
-      </p>
-    </section>
-
-    <!-- TRAJE -->
-    <section id="traje">
-      <h2 class="titulo-secao">Traje dos convidados</h2>
-      <div class="linha-dourada"></div>
-
-      <p class="texto">
-        Para celebrar esse dia especial, sugerimos o traje
-        <strong>Esporte Fino</strong> (elegante e arrumado, sem exigir
-        traje de gala) ou <strong>Social</strong> (mais formal,
-        com vestidos, ternos ou conjuntos elegantes).
-      </p>
-
-      <div class="observacao">
-        <strong>
-          Pedimos, com carinho, que evitem roupas brancas,
-          off-white, marfim e tons muito próximos do branco,
-          pois essas cores são reservadas para a noiva.
-        </strong>
-      </div>
-
-      <div class="observacao">
-        <strong>
-          Queremos ver nossas convidadas lindas de salto ou sandálias!
-          Como nosso casamento será em um sítio, recomendamos optar por
-          saltos grossos, plataformas ou sandálias confortáveis.
-          E não se esqueçam de levar seus chinelos para trocar durante
-          a festa e aproveitar cada momento com conforto!
-        </strong>
+        <p>
+          Estamos preparando tudo com muito carinho para viver
+          esse momento inesquecível com vocês.
+        </p>
       </div>
     </section>
 
-    <!-- CONFIRMAÇÃO -->
-    <section id="presenca" class="presente">
-      <h2 class="titulo-secao">Confirmação de presença</h2>
-      <div class="linha-dourada"></div>
+    <!-- TRAJES E CORES -->
 
-      <p class="texto">
-        Sua presença é muito importante para nós!
-        Em breve, disponibilizaremos o link para você confirmar
-        sua presença em nosso grande dia.
-      </p>
+    <section id="traje" class="secao-clara">
+      <div class="conteudo">
+        <h2 class="titulo-secao">Dress Code</h2>
+        <div class="linha-dourada"></div>
 
-      <p class="aviso">
-        O formulário de confirmação ainda será configurado.
-        Assim que estiver disponível, colocaremos o acesso aqui.
-      </p>
+        <p>
+          Para deixar nosso dia ainda mais especial,
+          sugerimos o traje <strong>Esporte Fino ou Social</strong>.
+        </p>
+
+        <h3 class="titulo-cores">Sugestões de cores para os convidados</h3>
+
+        <p>
+          Preparamos uma paleta com tons que combinam com a
+          celebração. Fiquem à vontade para escolher uma dessas cores.
+        </p>
+
+        <div class="paleta">
+
+          <div class="cor-item">
+            <span class="amostra-cor" style="background:#A5B4A0"></span>
+            <span>Verde sálvia</span>
+          </div>
+
+          <div class="cor-item">
+            <span class="amostra-cor" style="background:#39745D"></span>
+            <span>Verde esmeralda</span>
+          </div>
+
+          <div class="cor-item">
+            <span class="amostra-cor" style="background:#B8755C"></span>
+            <span>Terracota</span>
+          </div>
+
+          <div class="cor-item">
+            <span class="amostra-cor" style="background:#A65F4B"></span>
+            <span>Telha</span>
+          </div>
+
+          <div class="cor-item">
+            <span class="amostra-cor" style="background:#783F50"></span>
+            <span>Vinho</span>
+          </div>
+
+          <div class="cor-item">
+            <span class="amostra-cor" style="background:#854B55"></span>
+            <span>Marsala</span>
+          </div>
+
+          <div class="cor-item">
+            <span class="amostra-cor" style="background:#A99ABF"></span>
+            <span>Lilás</span>
+          </div>
+
+          <div class="cor-item">
+            <span class="amostra-cor" style="background:#79658F"></span>
+            <span>Roxo</span>
+          </div>
+
+          <div class="cor-item">
+            <span class="amostra-cor" style="background:#806451"></span>
+            <span>Marrom</span>
+          </div>
+
+          <div class="cor-item">
+            <span class="amostra-cor" style="background:#92999D"></span>
+            <span>Cinza</span>
+          </div>
+
+          <div class="cor-item">
+            <span class="amostra-cor" style="background:#292929"></span>
+            <span>Preto</span>
+          </div>
+
+        </div>
+
+        <div class="cores-reservadas">
+          <p>
+            <strong>
+              Cores reservadas: Azul Serenity, rosé, amarelo,
+              champanhe, dourado, branco, off-white e marfim.
+            </strong>
+          </p>
+        </div>
+
+        <div class="observacao-traje">
+          <p>
+            <strong>
+              Pedimos, com carinho, que evitem roupas brancas,
+              off-white, marfim e tons muito próximos do branco,
+              pois são reservados para a noiva.
+            </strong>
+          </p>
+
+          <p>
+            <strong>
+              Queremos ver nossas convidadas lindas de salto ou
+              sandálias! Como nosso casamento será em um sítio,
+              recomendamos optar por saltos grossos, plataformas
+              ou sandálias confortáveis.
+            </strong>
+          </p>
+
+          <p>
+            <strong>
+              E não se esqueçam de levar seus chinelos para trocar
+              durante a festa e aproveitar cada momento com conforto!
+            </strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIRMAÇÃO DE PRESENÇA -->
+
+    <section id="confirmacao">
+      <div class="conteudo">
+        <h2 class="titulo-secao">Confirme sua presença</h2>
+        <div class="linha-dourada"></div>
+
+        <p>
+          Sua presença é muito importante para nós!
+          Ficaremos felizes em saber que você estará conosco
+          nesse dia tão especial.
+        </p>
+
+        <p>
+          Entre em contato com os noivos para confirmar sua presença.
+        </p>
+      </div>
     </section>
 
     <!-- PRESENTES -->
-    <section id="presentes">
-      <h2 class="titulo-secao">Lista de presentes</h2>
-      <div class="linha-dourada"></div>
 
-      <p class="texto">
-        O maior presente será ter você ao nosso lado nesse momento.
-        Se desejar nos presentear, em breve compartilharemos
-        as informações da nossa lista de presentes.
-      </p>
+    <section id="presentes" class="secao-clara">
+      <div class="conteudo">
+        <h2 class="titulo-secao">Lista de presentes</h2>
+        <div class="linha-dourada"></div>
 
-      <p class="aviso">
-        As informações da lista de presentes serão adicionadas em breve.
-      </p>
-    </section>
-
-    <!-- VERSÍCULOS -->
-    <section id="versiculos" class="presente">
-      <img class="flor-canto flor-superior-esquerda" src="IMG_20261129_150829.jpg" alt="">
-      <img class="flor-canto flor-inferior-direita" src="IMG_20261129_150829.jpg" alt="">
-
-      <h2 class="titulo-secao">Versículos e mensagens</h2>
-      <div class="linha-dourada"></div>
-
-      <div class="versiculo">
-        <p>“O amor é paciente, o amor é bondoso.”</p>
-        <span>1 CORÍNTIOS 13:4</span>
-      </div>
-
-      <div class="versiculo">
-        <p>“Assim, eles já não são dois, mas sim uma só carne. Portanto, o que Deus uniu, ninguém separe.”</p>
-        <span>MATEUS 19:6</span>
-      </div>
-
-      <div class="versiculo">
-        <p>“Acima de tudo, porém, revistam-se do amor, que é o elo perfeito.”</p>
-        <span>COLOSSENSES 3:14</span>
-      </div>
-
-      <div class="versiculo">
-        <p>“Melhor é serem dois do que um.”</p>
-        <span>ECLESIASTES 4:9</span>
-      </div>
-
-      <div class="versiculo">
-        <p>“Se for pra viver, que viva em harmonia. Se for pra amar, que ame todo dia. Se for pra chorar, que seja de alegria!”</p>
-        <span>COM CARINHO, ANDREZA & FERNANDO</span>
+        <p>
+          O maior presente será ter você conosco nesse momento.
+          Mas, se desejar nos presentear, agradecemos de coração
+          pelo carinho!
+        </p>
       </div>
     </section>
 
-    <!-- RODAPÉ -->
+    <!-- VERSÍCULO -->
+
+    <section>
+      <div class="conteudo">
+        <h2 class="titulo-secao">Uma bênção para nossa união</h2>
+        <div class="linha-dourada"></div>
+
+        <p>
+          “Assim, eles já não são dois, mas sim uma só carne.
+          Portanto, o que Deus uniu, ninguém separe.”
+        </p>
+
+        <p><strong>Mateus 19:6</strong></p>
+      </div>
+    </section>
+
     <footer>
-      <img class="flor-canto flor-superior-esquerda" src="IMG_20261129_150829.jpg" alt="">
-      <img class="flor-canto flor-superior-direita" src="IMG_20261129_150829.jpg" alt="">
-
-      <img class="monograma" src="monograma-andreza-fernando.jpg" alt="Monograma Andreza e Fernando">
       <h2>Andreza & Fernando</h2>
-      <p>19.06.2027</p>
-      <p>Com amor e pela graça de Deus.</p>
+      <p>19 de junho de 2027</p>
+      <p>Esperamos você para celebrar esse amor conosco!</p>
     </footer>
 
   </main>
 
   <script>
-    // PASSAGEM DO CONVITE
-
     function irParaSlide(numero) {
       const slides = document.getElementById('slides');
       slides.scrollTo({
@@ -835,9 +813,9 @@
 
     function atualizarContagem() {
       const agora = new Date().getTime();
-      const diferenca = dataCasamento - agora;
+      const distancia = dataCasamento - agora;
 
-      if (diferenca <= 0) {
+      if (distancia <= 0) {
         document.getElementById('dias').textContent = '0';
         document.getElementById('horas').textContent = '0';
         document.getElementById('minutos').textContent = '0';
@@ -845,10 +823,10 @@
         return;
       }
 
-      const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
-      const horas = Math.floor((diferenca / (1000 * 60 * 60)) % 24);
-      const minutos = Math.floor((diferenca / (1000 * 60)) % 60);
-      const segundos = Math.floor((diferenca / 1000) % 60);
+      const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+      const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
 
       document.getElementById('dias').textContent = dias;
       document.getElementById('horas').textContent = horas;
