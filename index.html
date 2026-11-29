@@ -1,842 +1,164 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#faf9f6">
-  <title>Casamento Andreza & Fernando</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --azul: #829bb5;
-      --azul-escuro: #526e89;
-      --dourado: #b69a62;
-      --texto: #4d5359;
-      --fundo: #faf9f6;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Montserrat', sans-serif;
-      background: var(--fundo);
-      color: var(--texto);
-      line-height: 1.7;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 500;
-    }
-
-    /* ABERTURA EM TELA CHEIA */
-
-    #abertura {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: #000;
-      width: 100%;
-      height: 100vh;
-      height: 100dvh;
-      overflow: hidden;
-    }
-
-    .slides {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      overflow-x: auto;
-      overflow-y: hidden;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .slides::-webkit-scrollbar {
-      display: none;
-    }
-
-    .slide {
-      position: relative;
-      flex: 0 0 100%;
-      width: 100%;
-      height: 100vh;
-      height: 100dvh;
-      overflow: hidden;
-      scroll-snap-align: start;
-      background: #000;
-    }
-
-    .slide > img.fundo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    .slide-texto {
-      position: absolute;
-      left: 8%;
-      right: 8%;
-      bottom: 12%;
-      z-index: 2;
-      text-align: center;
-      color: white;
-      text-shadow: 0 2px 12px rgba(0,0,0,.45);
-    }
-
-    .slide-texto h2 {
-      font-size: clamp(2rem, 7vw, 3.5rem);
-      line-height: 1.1;
-      margin-bottom: 10px;
-    }
-
-    .slide-texto p {
-      font-size: clamp(.85rem, 3vw, 1.1rem);
-      letter-spacing: 2px;
-    }
-
-    /* TEXTO CENTRALIZADO NA AQUARELA */
-
-    .slide-aquarela .slide-texto {
-      top: 50%;
-      bottom: auto;
-      left: 8%;
-      right: 8%;
-      transform: translateY(-50%);
-      color: #526e89;
-      text-shadow: none;
-    }
-
-    .slide-aquarela .slide-texto h2 {
-      font-size: clamp(2.2rem, 8vw, 4rem);
-    }
-
-    .slide-aquarela .slide-texto p {
-      letter-spacing: 1px;
-    }
-
-    /* ENVELOPE */
-
-    .slide-envelope {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: var(--fundo);
-    }
-
-    .slide-envelope img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .botao-envelope {
-      position: absolute;
-      bottom: 12%;
-      left: 50%;
-      transform: translateX(-50%);
-      border: 1px solid var(--dourado);
-      background: rgba(250,249,246,.92);
-      color: var(--azul-escuro);
-      padding: 13px 30px;
-      border-radius: 30px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: .75rem;
-      letter-spacing: 2px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    /* CONVITE */
-
-    .slide-convite img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    .botao-entrar {
-      position: absolute;
-      bottom: 7%;
-      left: 50%;
-      transform: translateX(-50%);
-      border: 1px solid var(--dourado);
-      background: rgba(250,249,246,.95);
-      color: var(--azul-escuro);
-      padding: 13px 30px;
-      border-radius: 30px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: .75rem;
-      letter-spacing: 2px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    /* SITE */
-
-    #site {
-      display: none;
-    }
-
-    header {
-      min-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 60px 20px;
-      background: #f3f1ec;
-    }
-
-    .monograma {
-      width: 125px;
-      max-width: 40%;
-      margin-bottom: 25px;
-    }
-
-    header h1 {
-      color: var(--azul-escuro);
-      font-size: clamp(3rem, 10vw, 5rem);
-      line-height: 1;
-    }
-
-    header p {
-      margin-top: 18px;
-      color: var(--dourado);
-      letter-spacing: 4px;
-      font-size: .8rem;
-      text-transform: uppercase;
-    }
-
-    nav {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px 22px;
-      padding: 18px 12px;
-      background: var(--azul-escuro);
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-size: .7rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    section {
-      padding: 75px 20px;
-      text-align: center;
-    }
-
-    .secao-clara {
-      background: #f3f1ec;
-    }
-
-    .titulo-secao {
-      color: var(--azul-escuro);
-      font-size: clamp(2.3rem, 7vw, 3.4rem);
-      margin-bottom: 20px;
-    }
-
-    .linha-dourada {
-      width: 55px;
-      height: 1px;
-      background: var(--dourado);
-      margin: 0 auto 30px;
-    }
-
-    .conteudo {
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    .conteudo p {
-      margin-bottom: 18px;
-      font-size: .92rem;
-    }
-
-    /* CONTAGEM REGRESSIVA */
-
-    .contador {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 30px;
-    }
-
-    .contador-item {
-      min-width: 70px;
-      padding: 15px 10px;
-      background: white;
-      border: 1px solid #e5dfd2;
-    }
-
-    .contador-item strong {
-      display: block;
-      color: var(--azul-escuro);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2rem;
-      line-height: 1.1;
-    }
-
-    .contador-item span {
-      font-size: .65rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    /* FOTOS */
-
-    .galeria {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-      max-width: 850px;
-      margin: 35px auto 0;
-    }
-
-    .galeria img {
-      display: block;
-      width: 100%;
-      max-height: 650px;
-      object-fit: cover;
-      border-radius: 2px;
-    }
-
-    /* DATA E LOCAL */
-
-    .informacao-destaque {
-      color: var(--azul-escuro);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.8rem;
-      margin: 12px 0;
-    }
-
-    /* TRAJES */
-
-    .aviso-traje {
-      max-width: 720px;
-      margin: 25px auto;
-      padding: 20px;
-      background: white;
-      border-left: 3px solid var(--dourado);
-      text-align: left;
-      font-size: .9rem;
-    }
-
-    .titulo-cores {
-      color: var(--azul-escuro);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2rem;
-      margin: 35px 0 10px;
-    }
-
-    .paleta {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      max-width: 650px;
-      margin: 25px auto;
-    }
-
-    .cor-item {
-      background: white;
-      padding: 12px;
-      border: 1px solid #e9e5dc;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-align: left;
-      font-size: .76rem;
-    }
-
-    .amostra-cor {
-      width: 38px;
-      height: 38px;
-      min-width: 38px;
-      border-radius: 50%;
-      border: 1px solid rgba(0,0,0,.12);
-    }
-
-    .cores-reservadas {
-      max-width: 650px;
-      margin: 25px auto;
-      padding: 18px;
-      background: #f3f1ec;
-      font-size: .85rem;
-    }
-
-    .observacao-traje {
-      max-width: 720px;
-      margin: 25px auto 0;
-      padding: 20px;
-      background: white;
-      font-size: .9rem;
-      text-align: left;
-    }
-
-    /* BOTÕES */
-
-    .botao {
-      display: inline-block;
-      margin-top: 18px;
-      padding: 13px 28px;
-      color: white;
-      background: var(--azul-escuro);
-      text-decoration: none;
-      border-radius: 30px;
-      font-size: .75rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    /* RODAPÉ */
-
-    footer {
-      padding: 50px 20px;
-      text-align: center;
-      background: var(--azul-escuro);
-      color: white;
-    }
-
-    footer h2 {
-      font-size: 2.5rem;
-      margin-bottom: 10px;
-    }
-
-    footer p {
-      font-size: .8rem;
-    }
-
-    @media (min-width: 700px) {
-      .galeria {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .paleta {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 380px) {
-      .paleta {
-        gap: 8px;
-      }
-
-      .cor-item {
-        padding: 9px;
-        gap: 8px;
-        font-size: .68rem;
-      }
-
-      .amostra-cor {
-        width: 30px;
-        height: 30px;
-        min-width: 30px;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f6f2">
+<title>Andreza & Fernando — 19 de junho de 2027</title>
+<style>
+:root{
+  --blue:#536f86; --ink:#55585a; --gold:#b7a36b;
+  --paper:#faf9f6; --mist:#f1f0ec; --white:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Avenir Next",Avenir,"Segoe UI",sans-serif;line-height:1.75}
+section{padding:76px 22px;text-align:center}
+.inner{max-width:760px;margin:auto}
+h1,h2{font-family:"Bodoni MT",Didot,"Times New Roman",serif;
+  color:var(--blue);font-weight:400;line-height:1.2}
+h1{font-size:clamp(2.7rem,8vw,4.6rem);margin:0 0 18px}
+h2{font-size:clamp(2.2rem,6vw,3.6rem);margin:0 0 24px}
+p{font-size:clamp(1.05rem,2.8vw,1.35rem);margin:18px auto}
+.rule{width:100px;height:2px;background:var(--gold);margin:30px auto}
+.ornament{color:var(--gold);font-size:17px;letter-spacing:12px;margin:18px 0}
+.hero{padding-top:92px;padding-bottom:92px;background:var(--mist)}
+.countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:34px auto 0}
+.time{background:white;border:1px solid #e4e1da;min-width:112px;padding:16px 13px}
+.time strong{display:block;color:var(--blue);font: bold 2.2rem "Times New Roman",serif}
+.time span{font-size:.82rem;letter-spacing:2px}
+.date{font:bold 1.2rem "Times New Roman",serif;color:var(--blue)}
+.place{font:1.35rem "Times New Roman",serif;color:var(--blue)}
+.event p{max-width:650px}
+.dress{background:var(--mist)}
+.palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:34px auto}
+.swatch{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;
+  border:1px solid #e5e2dc;padding:14px 18px;min-height:78px}
+.dot{width:54px;height:54px;border-radius:50%;border:1px solid #00000012;flex:none}
+.note{background:#fff;padding:26px 28px;margin:30px auto;max-width:650px;text-align:left}
+.rsvp{padding-top:86px;padding-bottom:86px}
+.verse{font-size:1.2rem;max-width:650px}
+.names{background:var(--blue);color:#fff;padding:54px 20px 34px}
+.names h2{color:#fff;font-size:clamp(2.5rem,7vw,4.2rem);margin-bottom:12px}
+.names p{font-size:1.05rem;margin:0}
+footer{padding:20px;text-align:center;color:var(--blue);font-size:14px}
+@media(max-width:420px){
+ section{padding:62px 18px}
+ .time{min-width:calc(50% - 8px)}
+}
+</style>
 </head>
-
 <body>
 
-  <!-- ABERTURA E FOTOS -->
+<section class="hero">
+ <div class="inner">
+  <div class="ornament">♡　✿　♡</div>
+  <h1>Contagem regressiva</h1>
+  <div class="rule"></div>
+  <p>Está chegando o dia de celebrarmos o nosso amor!</p>
+  <div class="countdown" aria-live="polite">
+   <div class="time"><strong id="days">—</strong><span>DIAS</span></div>
+   <div class="time"><strong id="hours">—</strong><span>HORAS</span></div>
+   <div class="time"><strong id="minutes">—</strong><span>MINUTOS</span></div>
+   <div class="time"><strong id="seconds">—</strong><span>SEGUNDOS</span></div>
+  </div>
+ </div>
+</section>
 
-  <div id="abertura">
-    <div class="slides" id="slides">
+<section class="event">
+ <div class="inner">
+  <div class="ornament">✿　♡　✿</div>
+  <h2>O grande dia</h2>
+  <div class="rule"></div>
+  <p class="date">19 de junho de 2027</p>
+  <p><strong>Sábado, às 15 horas</strong></p>
+  <p class="place">Sítio Ágape</p>
+  <p><strong>Santa Isabel – SP</strong></p>
+  <p>Estamos preparando tudo com muito carinho para viver esse momento inesquecível com vocês.</p>
+ </div>
+</section>
 
-      <!-- ENVELOPE -->
-      <div class="slide slide-envelope">
-        <img src="file_000000004ad8820e8dbd56cef1c6148f.png" alt="Envelope do convite">
-        <button class="botao-envelope" onclick="irParaSlide(1)">
-          TOQUE PARA ABRIR
-        </button>
-      </div>
+<section class="dress">
+ <div class="inner">
+  <div class="ornament">♡　✿　♡</div>
+  <h2>Dress Code</h2>
+  <div class="rule"></div>
+  <p>Para deixar nosso dia ainda mais especial, sugerimos o traje <strong>Esporte Fino ou Social</strong>.</p>
 
-      <!-- AQUARELA -->
-      <div class="slide slide-aquarela">
-        <img class="fundo" src="IMG-20261128-WA0124(1).jpg" alt="Aquarela do convite">
-        <div class="slide-texto">
-          <h2>Andreza & Fernando</h2>
-          <p>Com alegria, convidamos você para celebrar o nosso amor.</p>
-        </div>
-      </div>
+  <h2 style="font-size:clamp(1.9rem,5vw,2.8rem);margin-top:54px">
+   Sugestões de cores para os convidados
+  </h2>
+  <p>Preparamos uma paleta com tons que combinam com a celebração. Fiquem à vontade para escolher uma dessas cores.</p>
 
-      <!-- FOTO 1 -->
-      <div class="slide">
-        <img class="fundo" src="IMG-20261128-WA0136.jpg" alt="Andreza e Fernando">
-      </div>
-
-      <!-- FOTO 2 -->
-      <div class="slide">
-        <img class="fundo" src="IMG-20261128-WA0137.jpg" alt="Andreza e Fernando">
-      </div>
-
-      <!-- FOTO 3 -->
-      <div class="slide">
-        <img class="fundo" src="IMG-20261128-WA0139.jpg" alt="Andreza e Fernando">
-      </div>
-
-      <!-- FOTO 4 -->
-      <div class="slide">
-        <img class="fundo" src="foto-andreza-fernando.jpg" alt="Andreza e Fernando">
-      </div>
-
-      <!-- CONVITE -->
-      <div class="slide slide-convite">
-        <img src="IMG-20261128-WA0147.jpg" alt="Convite de casamento">
-        <button class="botao-entrar" onclick="entrarNoSite()">
-          ENTRAR NO SITE
-        </button>
-      </div>
-
-    </div>
+  <div class="palette">
+   <div class="swatch"><i class="dot" style="background:#a9b8a8"></i><span>Verde sálvia</span></div>
+   <div class="swatch"><i class="dot" style="background:#287b64"></i><span>Verde esmeralda</span></div>
+   <div class="swatch"><i class="dot" style="background:#b97960"></i><span>Terracota</span></div>
+   <div class="swatch"><i class="dot" style="background:#a85e4c"></i><span>Telha</span></div>
+   <div class="swatch"><i class="dot" style="background:#783b53"></i><span>Vinho</span></div>
+   <div class="swatch"><i class="dot" style="background:#895064"></i><span>Marsala</span></div>
+   <div class="swatch"><i class="dot" style="background:#aa9abc"></i><span>Lilás</span></div>
+   <div class="swatch"><i class="dot" style="background:#78628c"></i><span>Roxo</span></div>
+   <div class="swatch"><i class="dot" style="background:#806452"></i><span>Marrom</span></div>
+   <div class="swatch"><i class="dot" style="background:#9da5a7"></i><span>Cinza</span></div>
+   <div class="swatch"><i class="dot" style="background:#262626"></i><span>Preto</span></div>
   </div>
 
-  <!-- CONTEÚDO DO SITE -->
-
-  <main id="site">
-
-    <header>
-      <img class="monograma" src="monograma-andreza-fernando.jpg" alt="Monograma Andreza e Fernando">
-      <h1>Andreza & Fernando</h1>
-      <p>19 de junho de 2027</p>
-    </header>
-
-    <nav>
-      <a href="#nossa-historia">Nossa história</a>
-      <a href="#data">O grande dia</a>
-      <a href="#traje">Trajes</a>
-      <a href="#confirmacao">Confirmação</a>
-      <a href="#presentes">Presentes</a>
-    </nav>
-
-    <!-- NOSSA HISTÓRIA -->
-
-    <section id="nossa-historia">
-      <div class="conteudo">
-        <h2 class="titulo-secao">Nossa história</h2>
-        <div class="linha-dourada"></div>
-
-        <p>
-          Existem encontros que parecem escritos por Deus.
-          Em meio aos caminhos da vida, nossos destinos se cruzaram
-          e, pouco a pouco, construímos uma história de amor,
-          companheirismo e sonhos.
-        </p>
-
-        <p>
-          Hoje, queremos celebrar esse amor ao lado das pessoas
-          especiais que fazem parte da nossa caminhada.
-          Será uma alegria ter você conosco nesse dia tão esperado!
-        </p>
-      </div>
-
-      <div class="galeria">
-        <img src="IMG-20261128-WA0136.jpg" alt="Foto do casal">
-        <img src="IMG-20261128-WA0137.jpg" alt="Foto do casal">
-      </div>
-    </section>
-
-    <!-- CONTAGEM REGRESSIVA -->
-
-    <section class="secao-clara">
-      <div class="conteudo">
-        <h2 class="titulo-secao">Contagem regressiva</h2>
-        <div class="linha-dourada"></div>
-
-        <p>Está chegando o dia de celebrarmos o nosso amor!</p>
-
-        <div class="contador">
-          <div class="contador-item">
-            <strong id="dias">0</strong>
-            <span>Dias</span>
-          </div>
-
-          <div class="contador-item">
-            <strong id="horas">0</strong>
-            <span>Horas</span>
-          </div>
-
-          <div class="contador-item">
-            <strong id="minutos">0</strong>
-            <span>Minutos</span>
-          </div>
-
-          <div class="contador-item">
-            <strong id="segundos">0</strong>
-            <span>Segundos</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- O GRANDE DIA -->
-
-    <section id="data">
-      <div class="conteudo">
-        <h2 class="titulo-secao">O grande dia</h2>
-        <div class="linha-dourada"></div>
-
-        <p class="informacao-destaque">
-          <strong>19 de junho de 2027</strong>
-        </p>
-
-        <p><strong>Sábado, às 15 horas</strong></p>
-
-        <p class="informacao-destaque">
-          <strong>Sítio Ágape</strong>
-        </p>
-
-        <p><strong>Santa Isabel – SP</strong></p>
-
-        <p>
-          Estamos preparando tudo com muito carinho para viver
-          esse momento inesquecível com vocês.
-        </p>
-      </div>
-    </section>
-
-    <!-- TRAJES E CORES -->
-
-    <section id="traje" class="secao-clara">
-      <div class="conteudo">
-        <h2 class="titulo-secao">Dress Code</h2>
-        <div class="linha-dourada"></div>
-
-        <p>
-          Para deixar nosso dia ainda mais especial,
-          sugerimos o traje <strong>Esporte Fino ou Social</strong>.
-        </p>
-
-        <h3 class="titulo-cores">Sugestões de cores para os convidados</h3>
-
-        <p>
-          Preparamos uma paleta com tons que combinam com a
-          celebração. Fiquem à vontade para escolher uma dessas cores.
-        </p>
-
-        <div class="paleta">
-
-          <div class="cor-item">
-            <span class="amostra-cor" style="background:#A5B4A0"></span>
-            <span>Verde sálvia</span>
-          </div>
-
-          <div class="cor-item">
-            <span class="amostra-cor" style="background:#39745D"></span>
-            <span>Verde esmeralda</span>
-          </div>
-
-          <div class="cor-item">
-            <span class="amostra-cor" style="background:#B8755C"></span>
-            <span>Terracota</span>
-          </div>
-
-          <div class="cor-item">
-            <span class="amostra-cor" style="background:#A65F4B"></span>
-            <span>Telha</span>
-          </div>
-
-          <div class="cor-item">
-            <span class="amostra-cor" style="background:#783F50"></span>
-            <span>Vinho</span>
-          </div>
-
-          <div class="cor-item">
-            <span class="amostra-cor" style="background:#854B55"></span>
-            <span>Marsala</span>
-          </div>
-
-          <div class="cor-item">
-            <span class="amostra-cor" style="background:#A99ABF"></span>
-            <span>Lilás</span>
-          </div>
-
-          <div class="cor-item">
-            <span class="amostra-cor" style="background:#79658F"></span>
-            <span>Roxo</span>
-          </div>
-
-          <div class="cor-item">
-            <span class="amostra-cor" style="background:#806451"></span>
-            <span>Marrom</span>
-          </div>
-
-          <div class="cor-item">
-            <span class="amostra-cor" style="background:#92999D"></span>
-            <span>Cinza</span>
-          </div>
-
-          <div class="cor-item">
-            <span class="amostra-cor" style="background:#292929"></span>
-            <span>Preto</span>
-          </div>
-
-        </div>
-
-        <div class="cores-reservadas">
-          <p>
-            <strong>
-              Cores reservadas: Azul Serenity, rosé, amarelo,
-              champanhe, dourado, branco, off-white e marfim.
-            </strong>
-          </p>
-        </div>
-
-        <div class="observacao-traje">
-          <p>
-            <strong>
-              Pedimos, com carinho, que evitem roupas brancas,
-              off-white, marfim e tons muito próximos do branco,
-              pois são reservados para a noiva.
-            </strong>
-          </p>
-
-          <p>
-            <strong>
-              Queremos ver nossas convidadas lindas de salto ou
-              sandálias! Como nosso casamento será em um sítio,
-              recomendamos optar por saltos grossos, plataformas
-              ou sandálias confortáveis.
-            </strong>
-          </p>
-
-          <p>
-            <strong>
-              E não se esqueçam de levar seus chinelos para trocar
-              durante a festa e aproveitar cada momento com conforto!
-            </strong>
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONFIRMAÇÃO DE PRESENÇA -->
-
-    <section id="confirmacao">
-      <div class="conteudo">
-        <h2 class="titulo-secao">Confirme sua presença</h2>
-        <div class="linha-dourada"></div>
-
-        <p>
-          Sua presença é muito importante para nós!
-          Ficaremos felizes em saber que você estará conosco
-          nesse dia tão especial.
-        </p>
-
-        <p>
-          Entre em contato com os noivos para confirmar sua presença.
-        </p>
-      </div>
-    </section>
-
-    <!-- PRESENTES -->
-
-    <section id="presentes" class="secao-clara">
-      <div class="conteudo">
-        <h2 class="titulo-secao">Lista de presentes</h2>
-        <div class="linha-dourada"></div>
-
-        <p>
-          O maior presente será ter você conosco nesse momento.
-          Mas, se desejar nos presentear, agradecemos de coração
-          pelo carinho!
-        </p>
-      </div>
-    </section>
-
-    <!-- VERSÍCULO -->
-
-    <section>
-      <div class="conteudo">
-        <h2 class="titulo-secao">Uma bênção para nossa união</h2>
-        <div class="linha-dourada"></div>
-
-        <p>
-          “Assim, eles já não são dois, mas sim uma só carne.
-          Portanto, o que Deus uniu, ninguém separe.”
-        </p>
-
-        <p><strong>Mateus 19:6</strong></p>
-      </div>
-    </section>
-
-    <footer>
-      <h2>Andreza & Fernando</h2>
-      <p>19 de junho de 2027</p>
-      <p>Esperamos você para celebrar esse amor conosco!</p>
-    </footer>
-
-  </main>
-
-  <script>
-    function irParaSlide(numero) {
-      const slides = document.getElementById('slides');
-      slides.scrollTo({
-        left: numero * slides.clientWidth,
-        behavior: 'smooth'
-      });
-    }
-
-    function entrarNoSite() {
-      document.getElementById('abertura').style.display = 'none';
-      document.getElementById('site').style.display = 'block';
-      window.scrollTo(0, 0);
-    }
-
-    // CONTAGEM REGRESSIVA
-
-    const dataCasamento = new Date('2027-06-19T15:00:00-03:00').getTime();
-
-    function atualizarContagem() {
-      const agora = new Date().getTime();
-      const distancia = dataCasamento - agora;
-
-      if (distancia <= 0) {
-        document.getElementById('dias').textContent = '0';
-        document.getElementById('horas').textContent = '0';
-        document.getElementById('minutos').textContent = '0';
-        document.getElementById('segundos').textContent = '0';
-        return;
-      }
-
-      const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
-      const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
-      const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
-
-      document.getElementById('dias').textContent = dias;
-      document.getElementById('horas').textContent = horas;
-      document.getElementById('minutos').textContent = minutos;
-      document.getElementById('segundos').textContent = segundos;
-    }
-
-    atualizarContagem();
-    setInterval(atualizarContagem, 1000);
-  </script>
+  <div class="note">
+   <p><strong>Uma dica:</strong> como nosso casamento será em um sítio, recomendamos optar por saltos grossos, plataformas ou sandálias confortáveis.</p>
+   <p><strong>E não se esqueçam de levar seus chinelos</strong> para trocar durante a festa e aproveitar cada momento com conforto!</p>
+  </div>
+ </div>
+</section>
+
+<section class="rsvp">
+ <div class="inner">
+  <div class="ornament">♡　🦋　♡</div>
+  <h2>Confirme sua presença</h2>
+  <div class="rule"></div>
+  <p>Sua presença é muito importante para nós! Ficaremos felizes em saber que você estará conosco nesse dia tão especial.</p>
+  <p>Entre em contato com os noivos para confirmar sua presença.</p>
+  <div class="ornament">✿　♡　✿</div>
+ </div>
+</section>
+
+<section class="rsvp">
+ <div class="inner">
+  <h2>Uma bênção para nossa união</h2>
+  <div class="rule"></div>
+  <p class="verse">“Assim, eles já não são dois, mas sim uma só carne. Portanto, o que Deus uniu, ninguém separe.”</p>
+  <p><strong>Mateus 19:6</strong></p>
+ </div>
+</section>
+
+<section class="names">
+ <h2>Andreza &amp; Fernando</h2>
+ <p>19 de junho de 2027</p>
+ <div class="ornament" style="color:#e5d8b4;margin-bottom:0">♡　✿　♡</div>
+</section>
+
+<footer>Feito com carinho 🤍</footer>
+
+<script>
+const target = new Date("2027-06-19T15:00:00-03:00").getTime();
+
+function updateCountdown(){
+ const diff = Math.max(0, target - Date.now());
+ const d = Math.floor(diff / 86400000);
+ const h = Math.floor((diff % 86400000) / 3600000);
+ const m = Math.floor((diff % 3600000) / 60000);
+ const s = Math.floor((diff % 60000) / 1000);
+
+ document.getElementById("days").textContent=d;
+ document.getElementById("hours").textContent=String(h).padStart(2,"0");
+ document.getElementById("minutes").textContent=String(m).padStart(2,"0");
+ document.getElementById("seconds").textContent=String(s).padStart(2,"0");
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
 
 </body>
 </html>
