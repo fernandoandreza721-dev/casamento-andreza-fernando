@@ -14,7 +14,7 @@
       --azul-escuro: #7FA6CC;
       --dourado: #b69a62;
       --texto: #4d5359;
-      --fundo: #faf9f6;
+      --fundo: #f8f7f4;
       --branco: #ffffff;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -50,6 +50,7 @@
     }
     .slide-texto p { font-size: clamp(.75rem, 2.8vw, .95rem); letter-spacing: .4px; line-height: 1.5; }
 
+    /* AQUARELA: TEXTO CENTRALIZADO NA IMAGEM */
     .slide-aquarela { background: #f8f7f4; }
     .slide-aquarela img.fundo { height: 100%; flex: 1 1 100%; }
     .slide-aquarela .slide-texto {
@@ -57,18 +58,23 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      inset: auto;
       width: 100%;
-      background: rgba(35,35,35,.55);
+      min-height: auto;
+      flex: none;
+      padding: 20px 18px;
+      gap: 8px;
+      background: transparent;
       color: #ffffff;
-      min-height: 112px;
-      flex-basis: auto;
+      text-align: center;
+      text-shadow: 0 2px 8px rgba(0,0,0,.65);
     }
     .slide-aquarela .slide-texto h1,
-    .slide-aquarela .slide-texto p {
+    .slide-aquarela .slide-texto p,
+    .slide-aquarela .slide-texto .decoracao {
       color: #ffffff;
     }
 
+    /* ENVELOPE */
     .slide-envelope { background: #171717; }
     .slide-envelope img.fundo { height: 100%; flex: 1 1 100%; }
     .envelope-acao {
@@ -88,15 +94,38 @@
       box-shadow: 0 4px 18px rgba(0,0,0,.2);
     }
 
+    /* CONVITE FINAL: IMAGEM EM TELA INTEIRA E BOTÃO SEM ESCRITA */
     .slide-convite { background: #f8f7f4; }
-    .slide-convite img { width: 100%; height: calc(100% - 92px); object-fit: contain; display: block; flex: 1 1 auto; min-height: 0; }
+    .slide-convite img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      flex: 1 1 100%;
+      min-height: 0;
+    }
     .convite-acao {
-      flex: 0 0 92px; width: 100%; display: flex; align-items: center; justify-content: center;
-      background: #f8f7f4;
+      position: absolute;
+      left: 50%;
+      bottom: 13%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .convite-acao button {
-      border: 0; border-radius: 30px; padding: 14px 28px; background: var(--azul-escuro);
-      color: #fff; font: 500 .8rem 'Montserrat', sans-serif; letter-spacing: 1px; cursor: pointer;
+      width: 150px;
+      height: 44px;
+      border: 0;
+      border-radius: 30px;
+      padding: 0;
+      background: rgba(127,166,204,.92);
+      color: transparent;
+      font-size: 0;
+      cursor: pointer;
+      box-shadow: 0 3px 12px rgba(0,0,0,.15);
     }
     .dica-deslize { position: absolute; bottom: 10px; right: 14px; z-index: 3; color: #fff; font-size: .62rem; letter-spacing: 1px; opacity: .8; pointer-events: none; }
     .decoracao { color: var(--azul-escuro); letter-spacing: 5px; margin-top: 12px; font-size: 1rem; }
@@ -161,7 +190,7 @@
       <!-- 1. ENVELOPE -->
       <div class="slide slide-envelope">
         <img class="fundo" src="file_000000004ad8820e8dbd56cef1c6148f.png" alt="Envelope do convite">
-        <button class="envelope-acao" onclick="irParaSlide(1)">ABRIR CONVITE</button>
+        <button class="envelope-acao" onclick="irParaSlide(1)">ABRIR CONVITE ♡</button>
       </div>
 
       <!-- 2. AQUARELA -->
@@ -174,7 +203,7 @@
         </div>
       </div>
 
-      <!-- 3. FOTOS: textos ficam abaixo das imagens -->
+      <!-- 3. FOTOS -->
       <div class="slide">
         <img class="fundo" src="IMG-20261128-WA0136.jpg" alt="Foto de Andreza e Fernando">
         <div class="slide-texto"><h1>Dois caminhos...</h1><p>Que Deus, em Seu tempo, fez se encontrar.</p></div>
@@ -195,7 +224,9 @@
       <!-- 7. CONVITE -->
       <div class="slide slide-convite">
         <img src="IMG-20261128-WA0147.jpg" alt="Convite de casamento de Andreza e Fernando">
-        <div class="convite-acao"><button onclick="entrarNoSite()">ENTRAR NO SITE</button></div>
+        <div class="convite-acao">
+          <button onclick="entrarNoSite()" aria-label="Entrar no site"></button>
+        </div>
       </div>
     </div>
     <div class="dica-deslize">DESLIZE PARA CONTINUAR</div>
