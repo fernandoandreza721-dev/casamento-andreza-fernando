@@ -50,6 +50,44 @@
       overflow: hidden;
     }
 
+    /* ENVELOPE SOZINHO NA TELA */
+
+    #tela-envelope {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      background: #171717;
+      transition: opacity .5s ease;
+    }
+
+    #tela-envelope img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .envelope-acao {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #tela-envelope.saindo {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* CARROSSEL */
+
     .slides {
       display: flex;
       width: 100%;
@@ -159,33 +197,6 @@
     .slide-aquarela .slide-texto p,
     .slide-aquarela .slide-texto .decoracao {
       color: #ffffff;
-    }
-
-    /* ENVELOPE INTEIRO CLICÁVEL */
-
-    .slide-envelope {
-      background: #171717;
-    }
-
-    .slide-envelope img.fundo {
-      width: 100%;
-      height: 100%;
-      flex: 1 1 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    .envelope-acao {
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      width: 100%;
-      height: 100%;
-      border: none;
-      padding: 0;
-      background: transparent;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
     }
 
     /* CONVITE FINAL */
@@ -598,19 +609,21 @@
 <body>
 
   <div id="abertura">
+
+    <!-- ENVELOPE FORA DO CARROSSEL -->
+    <div id="tela-envelope">
+      <img src="file_000000004ad8820e8dbd56cef1c6148f.png" alt="Envelope do convite">
+      <button
+        class="envelope-acao"
+        onclick="abrirEnvelope()"
+        aria-label="Abrir convite"
+      ></button>
+    </div>
+
+    <!-- CARROSSEL COMEÇA PELA AQUARELA -->
     <div class="slides" id="slides">
 
-      <!-- 1. ENVELOPE -->
-      <div class="slide slide-envelope">
-        <img class="fundo" src="file_000000004ad8820e8dbd56cef1c6148f.png" alt="Envelope do convite">
-        <button
-          class="envelope-acao"
-          onclick="irParaSlide(1)"
-          aria-label="Avançar"
-        ></button>
-      </div>
-
-      <!-- 2. AQUARELA -->
+      <!-- 1. AQUARELA -->
       <div class="slide slide-aquarela">
         <img class="fundo" src="IMG-20261128-WA0124(1).jpg" alt="Aquarela do convite">
         <div class="slide-texto">
@@ -620,7 +633,7 @@
         </div>
       </div>
 
-      <!-- 3. FOTOS -->
+      <!-- 2. FOTOS -->
       <div class="slide">
         <img class="fundo" src="IMG-20261128-WA0136.jpg" alt="Foto de Andreza e Fernando">
         <div class="slide-texto">
@@ -653,7 +666,7 @@
         </div>
       </div>
 
-      <!-- 7. CONVITE FINAL -->
+      <!-- CONVITE FINAL: SOMENTE A IMAGEM -->
       <div class="slide slide-convite">
         <img src="IMG-20261128-WA0147.jpg" alt="Convite de casamento de Andreza e Fernando">
         <div class="convite-acao">
@@ -826,14 +839,19 @@
   <script>
     const slides = document.getElementById('slides');
 
-    function irParaSlide(indice) {
-      const largura = slides.clientWidth;
+    /* ABRIR O ENVELOPE E REVELAR O CARROSSEL */
 
-      slides.scrollTo({
-        left: largura * indice,
-        behavior: 'smooth'
-      });
+    function abrirEnvelope() {
+      const envelope = document.getElementById('tela-envelope');
+
+      envelope.classList.add('saindo');
+
+      setTimeout(() => {
+        envelope.style.display = 'none';
+      }, 500);
     }
+
+    /* ENTRAR NO SITE */
 
     function entrarNoSite() {
       document.getElementById('abertura').style.display = 'none';
@@ -842,6 +860,8 @@
       window.scrollTo(0, 0);
       iniciarContagem();
     }
+
+    /* CONTAGEM REGRESSIVA */
 
     const dataCasamento = new Date('2027-06-19T15:00:00-03:00').getTime();
     let intervaloContagem;
