@@ -157,6 +157,7 @@
       padding: 35px 18px 25px;
       position: relative;
       background: #fff;
+      overflow: hidden;
     }
 
     .monograma {
@@ -173,6 +174,8 @@
       font-size: clamp(2.4rem, 9vw, 4rem);
       font-weight: 500;
       line-height: 1.05;
+      position: relative;
+      z-index: 2;
     }
 
     .subtitulo {
@@ -181,6 +184,8 @@
       font-size: 1.3rem;
       margin-top: 12px;
       font-style: italic;
+      position: relative;
+      z-index: 2;
     }
 
     .data-topo {
@@ -188,6 +193,49 @@
       letter-spacing: 3px;
       margin-top: 17px;
       color: #7b8187;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* FLORES NOS CANTINHOS */
+
+    .flor-canto {
+      position: absolute;
+      width: clamp(105px, 24vw, 190px);
+      height: auto;
+      max-height: 180px;
+      object-fit: contain;
+      pointer-events: none;
+      z-index: 1;
+      opacity: .9;
+    }
+
+    .flor-superior-esquerda {
+      top: 0;
+      left: 0;
+      transform: rotate(180deg);
+      transform-origin: center;
+    }
+
+    .flor-superior-direita {
+      top: 0;
+      right: 0;
+    }
+
+    .flor-inferior-esquerda {
+      bottom: 0;
+      left: 0;
+    }
+
+    .flor-inferior-direita {
+      bottom: 0;
+      right: 0;
+      transform: rotate(180deg);
+    }
+
+    .topo .flor-canto {
+      width: clamp(95px, 22vw, 165px);
+      max-height: 145px;
     }
 
     nav {
@@ -199,6 +247,8 @@
       background: #f0f2f2;
       border-top: 1px solid #e5e6e4;
       border-bottom: 1px solid #e5e6e4;
+      position: relative;
+      z-index: 2;
     }
 
     nav a {
@@ -217,6 +267,8 @@
       max-width: 900px;
       margin: auto;
       scroll-margin-top: 20px;
+      position: relative;
+      overflow: hidden;
     }
 
     .titulo-secao {
@@ -225,6 +277,8 @@
       font-size: clamp(2rem, 7vw, 3rem);
       font-weight: 500;
       margin-bottom: 18px;
+      position: relative;
+      z-index: 2;
     }
 
     .linha-dourada {
@@ -232,6 +286,8 @@
       height: 1px;
       background: var(--dourado);
       margin: 0 auto 25px;
+      position: relative;
+      z-index: 2;
     }
 
     .texto {
@@ -240,24 +296,8 @@
       font-size: .9rem;
       line-height: 2;
       color: #626970;
-    }
-
-    /* FLORES DO SITE */
-
-    .floral {
-      display: block;
-      width: min(390px, 90%);
-      max-height: 240px;
-      object-fit: contain;
-      margin: 8px auto 22px;
-    }
-
-    .floral-pequena {
-      display: block;
-      width: min(260px, 75%);
-      max-height: 150px;
-      object-fit: contain;
-      margin: 25px auto 0;
+      position: relative;
+      z-index: 2;
     }
 
     /* CONTAGEM REGRESSIVA */
@@ -319,6 +359,8 @@
       padding: 24px 15px;
       margin: 14px auto;
       max-width: 570px;
+      position: relative;
+      z-index: 2;
     }
 
     .detalhe h3 {
@@ -345,6 +387,13 @@
       text-align: left;
       font-size: .85rem;
       line-height: 1.9;
+      position: relative;
+      z-index: 2;
+    }
+
+    .observacao strong {
+      font-weight: 700;
+      color: #454c52;
     }
 
     /* CONFIRMAÇÃO */
@@ -385,6 +434,8 @@
       padding: 20px;
       background: white;
       border-radius: 10px;
+      position: relative;
+      z-index: 2;
     }
 
     .versiculo p {
@@ -409,10 +460,14 @@
       background: #e9eef1;
       text-align: center;
       padding: 40px 18px;
+      position: relative;
+      overflow: hidden;
     }
 
     footer .monograma {
       width: 135px;
+      position: relative;
+      z-index: 2;
     }
 
     footer h2 {
@@ -420,6 +475,8 @@
       color: var(--azul-escuro);
       font-size: 2.2rem;
       font-weight: 500;
+      position: relative;
+      z-index: 2;
     }
 
     footer p {
@@ -427,6 +484,24 @@
       font-size: .75rem;
       margin-top: 10px;
       letter-spacing: 1px;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 480px) {
+      .flor-canto {
+        width: 105px;
+        max-height: 115px;
+      }
+
+      .topo .flor-canto {
+        width: 90px;
+        max-height: 100px;
+      }
+
+      .topo {
+        padding-top: 45px;
+      }
     }
 
     @media (min-width: 700px) {
@@ -520,6 +595,9 @@
   <main id="site">
 
     <header class="topo">
+      <img class="flor-canto flor-superior-esquerda" src="IMG_20261129_150829.jpg" alt="">
+      <img class="flor-canto flor-superior-direita" src="IMG_20261129_150829.jpg" alt="">
+
       <img class="monograma" src="monograma-andreza-fernando.jpg" alt="Monograma Andreza e Fernando">
       <h1 class="nomes">Andreza & Fernando</h1>
       <p class="subtitulo">Um amor, uma promessa, para sempre.</p>
@@ -561,7 +639,8 @@
 
     <!-- HISTÓRIA -->
     <section id="historia" class="historia">
-      <img class="floral" src="IMG_20261129_150829.jpg" alt="Flores e folhagens da identidade visual do casamento">
+      <img class="flor-canto flor-superior-esquerda" src="IMG_20261129_150829.jpg" alt="">
+      <img class="flor-canto flor-inferior-direita" src="IMG_20261129_150829.jpg" alt="">
 
       <h2 class="titulo-secao">Nossa história</h2>
       <div class="linha-dourada"></div>
@@ -588,8 +667,6 @@
           Será uma alegria ter você conosco nesse dia tão especial!
         </p>
       </div>
-
-      <img class="floral-pequena" src="IMG_20261129_150829.jpg" alt="Detalhe floral">
     </section>
 
     <!-- DATA -->
@@ -637,16 +714,21 @@
       </p>
 
       <div class="observacao">
-        Pedimos, com carinho, que evitem roupas brancas,
-        off-white, marfim e tons muito próximos do branco.
+        <strong>
+          Pedimos, com carinho, que evitem roupas brancas,
+          off-white, marfim e tons muito próximos do branco,
+          pois essas cores são reservadas para a noiva.
+        </strong>
       </div>
 
       <div class="observacao">
-        Queremos ver nossas convidadas lindas de salto ou sandálias!
-        Como nosso casamento será em um sítio, recomendamos optar por
-        saltos grossos, plataformas ou sandálias confortáveis.
-        E não se esqueçam de levar seus chinelos para trocar durante
-        a festa e aproveitar cada momento com conforto!
+        <strong>
+          Queremos ver nossas convidadas lindas de salto ou sandálias!
+          Como nosso casamento será em um sítio, recomendamos optar por
+          saltos grossos, plataformas ou sandálias confortáveis.
+          E não se esqueçam de levar seus chinelos para trocar durante
+          a festa e aproveitar cada momento com conforto!
+        </strong>
       </div>
     </section>
 
@@ -685,7 +767,8 @@
 
     <!-- VERSÍCULOS -->
     <section id="versiculos" class="presente">
-      <img class="floral" src="IMG_20261129_150829.jpg" alt="Flores da decoração">
+      <img class="flor-canto flor-superior-esquerda" src="IMG_20261129_150829.jpg" alt="">
+      <img class="flor-canto flor-inferior-direita" src="IMG_20261129_150829.jpg" alt="">
 
       <h2 class="titulo-secao">Versículos e mensagens</h2>
       <div class="linha-dourada"></div>
@@ -718,11 +801,13 @@
 
     <!-- RODAPÉ -->
     <footer>
+      <img class="flor-canto flor-superior-esquerda" src="IMG_20261129_150829.jpg" alt="">
+      <img class="flor-canto flor-superior-direita" src="IMG_20261129_150829.jpg" alt="">
+
       <img class="monograma" src="monograma-andreza-fernando.jpg" alt="Monograma Andreza e Fernando">
       <h2>Andreza & Fernando</h2>
       <p>19.06.2027</p>
       <p>Com amor e pela graça de Deus.</p>
-      <img class="floral-pequena" src="IMG_20261129_150829.jpg" alt="Flores e folhagens">
     </footer>
 
   </main>
